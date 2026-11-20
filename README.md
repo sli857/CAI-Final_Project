@@ -3,9 +3,11 @@
 Code for the ECE 6256 / CS 6604 (Fall 2026) final project
 "Does User Disclosure Timing Change the Measured Benefit of Agent Clarification?"
 
-Status: work in progress. The sandbox, the scripted user, and the conversation
-loop exist and are tested with rule-based stub agents. No experiment with a
-real model has been run yet, so there are no results in this repository.
+Status: work in progress. The sandbox, the scripted user, the conversation
+loop, and the runner exist and are tested. A minimal run of 20 episodes with
+Llama 3.1 8B on PACE-ICE is in `results/`. It is a pipeline check with one
+scenario and a known simulator bug, not an experimental result. See
+`NOTES.md` for details.
 
 ## Layout
 
