@@ -12,11 +12,14 @@
 # Submit from the repository folder on PACE:   sbatch pace/run_min.sbatch
 # Worst case this uses 0.75 GPU-hour (the 45 minute time limit above).
 # If the job is cut off, submit it again: finished episodes are skipped.
+# To write a NEW result file (e.g. a rerun after a code change), set OUT:
+#   sbatch --export=ALL,OUT=results/min-llama3.1-8b-v2.jsonl pace/run_min.sbatch
+# Without a new OUT, run.py sees the old episodes as done and skips all of them.
 
 set -u
 MODEL="meta-llama/Llama-3.1-8B-Instruct"
 MODEL_CACHE="models--meta-llama--Llama-3.1-8B-Instruct"
-OUT="results/min-llama3.1-8b.jsonl"
+OUT="${OUT:-results/min-llama3.1-8b.jsonl}"
 REPS=5
 ENV_DIR="$HOME/scratch/vllm-env"
 TEMPLATE="$HOME/scratch/vllm-templates/tool_chat_template_llama3.1_json.jinja"

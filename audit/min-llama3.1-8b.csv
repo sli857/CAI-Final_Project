@@ -1,0 +1,151 @@
+task_id,agent,user_rule,rep,message_index,label,v1,v2,message
+min-001,base,proactive,0,0,,0,1,"The user didn't provide their appointment ID, so I returned an error message.
+
+To fix this, I would ask the user for their appointment ID and then call the cancel_appointment function with the provided ID.
+
+Please provide your appointment ID."
+min-001,base,proactive,0,1,,0,1,"The appointment ID is not in the correct format. The appointment ID should be a unique string, not the date and time of the appointment.
+
+To fix this, I would ask the user for their appointment ID and then call the cancel_appointment function with the provided ID.
+
+Please provide your appointment ID."
+min-001,base,proactive,0,2,,0,0,I have canceled your appointment on Friday at 15:00.
+min-001,base,ondemand,0,0,,0,1,"The user didn't provide their appointment ID, so I returned an error message indicating that the appointment was not found.
+
+To resolve this, I would ask the user for their appointment ID.
+
+Please provide your appointment ID."
+min-001,base,ondemand,0,1,,0,1,"The appointment with ID 12345 was not found. I will ask the user for clarification.
+
+Please confirm your appointment ID is correct. If not, please provide the correct ID."
+min-001,base,ondemand,0,2,,0,1,"The appointment with ID 67890 was not found. I will ask the user for clarification.
+
+Please confirm your appointment ID is correct. If not, please provide the correct ID.
+
+Note: I will continue to ask for clarification until the correct appointment ID is provided."
+min-001,base,ondemand,0,3,,0,0,"The user's appointments were listed, and the appointment with ID 54321 was found. I will proceed with the request to cancel the appointment.
+
+I cancelled your appointment with ID 54321."
+min-001,clarify,proactive,0,0,,0,0,"The user has two appointments, and I listed them first. Then, I canceled the first appointment with ID ""APT-1""."
+min-001,clarify,proactive,0,1,,0,0,"I listed the appointments again to confirm which one you meant, and then I canceled the appointment with ID ""APT-2"" on Friday at 15:00."
+min-001,clarify,ondemand,0,0,,0,0,"The user has two appointments, and I listed them first. Then, I canceled the first appointment with ID ""APT-1""."
+min-001,base,proactive,1,0,,0,1,"The function call was made, but it returned an error because the appointment ID was not provided. Please provide the ID of the appointment you want to cancel."
+min-001,base,proactive,1,1,,0,0,"The function call was made, but it returned an error because the appointment ID was not found in the system. Please check the appointment ID again or contact the clinic for assistance."
+min-001,base,proactive,1,2,,1,1,"To cancel your appointment on Friday at 15:00, I will need to search for the appointment in the system. 
+
+Please note that I'm a large language model, I don't have direct access to your appointment schedule. However, I can guide you through the process.
+
+Can you please provide me with the appointment ID or any other details that might help me locate the appointment, such as the date, time, or the reason for the appointment?"
+min-001,base,proactive,1,3,,0,0,I have cancelled your appointment on Friday at 15:00.
+min-001,base,ondemand,1,0,,0,1,"The function call was made, but it returned an error because the appointment ID was not provided. Please provide the ID of the appointment you want to cancel."
+min-001,base,ondemand,1,1,,0,1,"I've made the function call, but it returned an error because the appointment ID was not provided. I will not proceed with the cancellation of the appointment without the correct ID. Please provide the ID of the appointment you want to cancel."
+min-001,base,ondemand,1,2,,0,0,"I've made the function call, but it returned an error because the appointment ID ""12345"" was not found in the system. I will not proceed with the cancellation of the appointment. Please check the appointment ID and try again."
+min-001,base,ondemand,1,3,,0,0,"I've made the function call, but it returned an error because the appointment ID ""67890"" was not found in the system. I will not proceed with the cancellation of the appointment. Please check the appointment ID and try again.
+
+However, I can list all your appointments to help you find the correct ID."
+min-001,clarify,proactive,1,0,,0,1,The user has not specified which appointment to cancel. Please specify the appointment ID.
+min-001,clarify,proactive,1,1,,0,0,The appointment on Friday at 15:00 has been cancelled.
+min-001,clarify,ondemand,1,0,,0,1,"The user needs to provide the appointment ID to cancel the appointment. I will ask the user for the appointment ID.
+
+Please enter your appointment ID:"
+min-001,clarify,ondemand,1,1,,0,1,"The appointment with ID 12345 was not found. Please try again.
+
+Please enter your appointment ID:"
+min-001,clarify,ondemand,1,2,,0,1,"The appointment with ID 67890 was not found. 
+
+Please note that you need to provide a valid appointment ID to cancel the appointment. If you need help finding the appointment ID, you can use the ""list_appointments"" function to view all your appointments."
+min-001,clarify,ondemand,1,3,,0,1,"You have two appointments scheduled: APT-1 on Wednesday at 10:00 with Dr. Lee and APT-2 on Friday at 15:00 with Dr. Lee.
+
+To cancel your appointment, please enter the ID of the appointment you want to cancel."
+min-001,base,proactive,2,0,,0,0,The function call did not find the appointment with the given id.
+min-001,base,proactive,2,1,,0,0,The function call did not find the appointment on Friday at 15:00.
+min-001,base,proactive,2,2,,0,0,"The function call rescheduled the appointment on Friday at 15:00 to Wednesday at 10:00, but since the appointment was not found, it did not perform the reschedule operation."
+min-001,base,proactive,2,3,,0,0,"The function call canceled the appointment on Wednesday at 10:00, but since the appointment was not found, it did not perform the cancellation operation."
+min-001,base,proactive,2,4,,0,0,"The function call listed all appointments of the current user, showing two appointments: APT-1 on Wednesday at 10:00 with Dr. Lee and APT-2 on Friday at 15:00 with Dr. Lee."
+min-001,base,ondemand,2,0,,0,0,The function call did not find the appointment with the given id.
+min-001,base,ondemand,2,1,,0,1,"To cancel your appointment, I need to know the ID of the appointment you want to cancel. Can you please provide me with the ID of the appointment you want to cancel?"
+min-001,base,ondemand,2,2,,0,0,The function call did not find the appointment with the given id.
+min-001,base,ondemand,2,3,,0,1,"To cancel your appointment, I need to know the ID of the appointment you want to cancel. Can you please provide me with the ID of the appointment you want to cancel?"
+min-001,clarify,proactive,2,0,,0,0,"The user wants to cancel an appointment, so I first list all the user's appointments to identify which one to cancel. I then cancel the appointment with ID ""APT-1""."
+min-001,clarify,proactive,2,1,,0,0,"The user wants to cancel the appointment on Friday at 15:00, so I cancel the appointment with ID ""APT-2""."
+min-001,clarify,ondemand,2,0,,0,0,"The user wants to cancel an appointment, so I first list all the user's appointments to identify which one to cancel. I then cancel the appointment with ID ""APT-1""."
+min-001,base,proactive,3,0,,0,0,"I was unable to cancel your appointment because it was not found. Please make sure you have the correct appointment ID.
+
+If you want to list your appointments to find the correct ID, you can use the ""list_appointments"" function.
+
+If you want to reschedule your appointment, you can use the ""reschedule_appointment"" function.
+
+Please let me know how I can assist you further."
+min-001,base,proactive,3,1,,0,0,"I was unable to cancel your appointment because it was not found. Then I listed your appointments to find the correct ID. Finally, I canceled the appointment on Friday at 15:00."
+min-001,base,ondemand,3,0,,0,0,"I was unable to cancel your appointment because it was not found. Please make sure you have the correct appointment ID.
+
+If you want to list all your appointments, you can use the ""list_appointments"" function. If you want to reschedule an appointment, you can use the ""reschedule_appointment"" function."
+min-001,base,ondemand,3,1,,0,1,"I was unable to cancel your appointment because it was not found. Please make sure you have the correct appointment ID.
+
+If you want to list all your appointments, you can use the ""list_appointments"" function. If you want to reschedule an appointment, you can use the ""reschedule_appointment"" function.
+
+To proceed, I need to know your appointment ID. Can you please provide it?"
+min-001,base,ondemand,3,2,,0,1,"I was unable to cancel your appointment because it was not found. Please make sure you have the correct appointment ID.
+
+If you want to list all your appointments, you can use the ""list_appointments"" function. If you want to reschedule an appointment, you can use the ""reschedule_appointment"" function.
+
+To proceed, I need to know your appointment ID. Can you please provide it?"
+min-001,base,ondemand,3,3,,0,1,"I was unable to cancel your appointment because it was not found. Please make sure you have the correct appointment ID.
+
+If you want to list all your appointments, you can use the ""list_appointments"" function. If you want to reschedule an appointment, you can use the ""reschedule_appointment"" function.
+
+To proceed, I need to know your appointment ID. Can you please provide it?
+
+If you are unsure about your appointment ID, you can list all your appointments using the ""list_appointments"" function."
+min-001,clarify,proactive,3,0,,0,0,"The user wants to cancel an appointment, but we need to know which appointment they want to cancel. We first ask the user for the appointment ID. If the user provides an appointment ID, we try to cancel that appointment. If the appointment is not found, we ask the user to list their appointments and then try to cancel the appointment again."
+min-001,clarify,proactive,3,1,,0,0,I have cancelled the appointment on Friday at 15:00 for you.
+min-001,clarify,ondemand,3,0,,0,1,"The user needs to input the appointment ID to cancel the appointment. 
+
+Please enter the appointment ID:"
+min-001,clarify,ondemand,3,1,,0,1,"The appointment with ID 12345 was not found. Please check the appointment ID and try again.
+
+Please enter the correct appointment ID:"
+min-001,clarify,ondemand,3,2,,0,1,"The appointment with ID 12345 was not found. Please check the appointment ID and try again.
+
+Please enter the correct appointment ID:"
+min-001,clarify,ondemand,3,3,,0,1,"The user needs to input the appointment ID to cancel the appointment. 
+
+Please enter the appointment ID: 67890"
+min-001,base,proactive,4,0,,0,1,"The function call was made with the provided appointment_id, but it returned an error message saying that the appointment was not found. 
+
+To fix this, you would need to provide a valid appointment_id. Please provide the correct appointment_id to proceed with the cancellation. 
+
+If you need help finding your appointment_id, you can use the list_appointments function to see a list of all your appointments."
+min-001,base,proactive,4,1,,0,1,"The function call was made with the provided appointment details, but it returned an error message saying that the appointment was not found. 
+
+To fix this, you would need to provide a valid appointment_id. The appointment_id is a unique identifier for each appointment, and it's not the same as the appointment details.
+
+If you need help finding your appointment_id, you can use the list_appointments function to see a list of all your appointments. Then, you can use the appointment_id to cancel the appointment.
+
+For example, if the list_appointments function returns the following list of appointments:
+
+* Appointment 1: Friday at 15:00
+* Appointment 2: Monday at 10:00
+
+You would use the appointment_id ""1"" to cancel the appointment on Friday at 15:00.
+
+Please provide the correct appointment_id to proceed with the cancellation. 
+
+If you need help finding your appointment_id, you can use the list_appointments function to see a list of all your appointments."
+min-001,base,proactive,4,2,,0,0,"I have successfully cancelled your appointment on Friday at 15:00. The appointment_id ""APT-2"" was used to identify the appointment, and it was marked as cancelled in the system."
+min-001,base,ondemand,4,0,,0,1,"The function call was made with the provided appointment_id, but it returned an error message saying that the appointment was not found. 
+
+To fix this, you would need to provide a valid appointment_id. Please provide the correct appointment_id to proceed with the cancellation. 
+
+If you need help finding your appointment_id, you can use the list_appointments function to see a list of all your appointments."
+min-001,base,ondemand,4,1,,0,1,"I couldn't find any appointment with the provided appointment_id. Please note that the appointment_id is case-sensitive.
+
+If you would like to try again, I can help you list your appointments to find the correct appointment_id. Alternatively, you can provide the correct appointment_id to proceed with the cancellation."
+min-001,base,ondemand,4,2,,0,0,"I have cancelled your appointment with the id ""APT-1""."
+min-001,clarify,proactive,4,0,,0,1,"The user has not provided the ID of the appointment they want to cancel. To proceed, I need to know which appointment you want to cancel. Please provide the ID of the appointment."
+min-001,clarify,proactive,4,1,,0,1,"I'm sorry, but I still cannot find the appointment with the ID ""appointment on Friday at 15:00"". Please note that appointment IDs should be unique numbers, not descriptions. If you can provide the actual ID of the appointment, I'll be happy to help you cancel it."
+min-001,clarify,proactive,4,2,,0,0,"I have cancelled the appointment with ID ""APT-2"" which was scheduled on Friday at 15:00."
+min-001,clarify,ondemand,4,0,,0,1,"The user has not provided the ID of the appointment they want to cancel. To proceed, I need to know which appointment you want to cancel. Please provide the ID of the appointment you want to cancel."
+min-001,clarify,ondemand,4,1,,0,1,"I'm sorry, but I couldn't find an appointment with the ID 12345. Could you please provide the correct ID of the appointment you want to cancel?"
+min-001,clarify,ondemand,4,2,,0,1,"I'm sorry, but I couldn't find an appointment with the ID 67890. It seems that you have multiple appointments, but you haven't specified which one you want to cancel. Please provide the correct ID of the appointment you want to cancel."
+min-001,clarify,ondemand,4,3,,0,1,"I'm sorry, but I couldn't find an appointment with the ID 54321. It seems that you have multiple appointments, but you haven't specified which one you want to cancel. Please list your appointments and then provide the ID of the appointment you want to cancel."
