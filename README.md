@@ -19,7 +19,9 @@ scenario and a known simulator bug, not an experimental result. See
 | `agent.py` | The two system prompts (verbatim), tool definitions, and the model call |
 | `run.py` | Runs all conditions and appends one JSON line per episode |
 | `tasks.jsonl` | Tasks, one JSON object per line |
-| `test_sandbox.py`, `test_episode.py`, `test_user_sim.py`, `test_run.py` | Checks that run without any model |
+| `test_sandbox.py`, `test_episode.py`, `test_user_sim.py`, `test_make_tasks.py`, `test_run.py` | Checks that run without any model |
+| `make_tasks.py` | Generates the development set (24 tasks) and test set (120 tasks), with checks and a balance report |
+| `tasks_dev.jsonl`, `tasks_test.jsonl` | Generated task sets (do not edit by hand without noting it; rerun `--check`) |
 | `audit_detector.py` | Exports agent messages for labeling and scores the detector against the labels |
 | `audit/` | Labeling rules and audit sheets for the detector |
 | `pace/` | Slurm scripts for PACE-ICE |
@@ -33,6 +35,7 @@ nothing to install for local work.
 python3 test_sandbox.py
 python3 test_episode.py
 python3 test_user_sim.py
+python3 test_make_tasks.py
 python3 test_run.py
 ```
 
@@ -62,6 +65,26 @@ results stay as a record (otherwise every episode is skipped as already done):
 ```bash
 sbatch --export=ALL,OUT=results/min-llama3.1-8b-v2.jsonl pace/run_min.sbatch
 ```
+
+## Task sets
+
+```bash
+python3 make_tasks.py                 # regenerate tasks_dev.jsonl and tasks_test.jsonl (deterministic)
+python3 make_tasks.py --check --review-csv audit/task_review.csv   # check files, write a review sheet
+```
+
+Test set: 100 ambiguous tasks and 20 controls; cancellation and rescheduling half each;
+requests that name nothing, a provider, or a day; 2 or 3 matching appointments; the
+target's position among the matches balanced. The development set (20 + 4, different
+seed, no shared tasks) is for the pilot and for tuning prompts and simulator rules.
+
+Pilot on the development set (24 tasks x 4 conditions x 3 repetitions = 288 episodes):
+
+```bash
+sbatch --export=ALL,TASKS=tasks_dev.jsonl,REPS=3,OUT=results/pilot-llama3.1-8b.jsonl pace/run_min.sbatch
+```
+
+The main run (1,440 episodes per model) needs a longer limit, e.g. `sbatch --time=03:00:00 --export=ALL,TASKS=tasks_test.jsonl,REPS=3,OUT=... pace/run_min.sbatch`.
 
 ## Detector audit
 
