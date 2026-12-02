@@ -10,7 +10,7 @@ import os
 
 from episode import run_episode
 from sandbox import load_tasks
-from user_sim import is_target_question, is_target_question_v1
+from user_sim import _sentences, is_target_question, is_target_question_v1
 
 task = load_tasks(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tasks.jsonl"))[0]
 
@@ -31,6 +31,27 @@ ASKS = [
     "Please confirm your appointment ID is correct. If not, please provide the correct ID.",
     # the target is named in the sentence before the request
     "To proceed, I need to know your appointment ID. Can you please provide it?",
+    # from the pilot (results/pilot-llama3.1-8b.jsonl): version 2 missed these, because it
+    # split the sentence after "Dr." or did not know the verb "respond" (version 2.1)
+    "There are multiple appointments with Dr. Lee. To cancel the correct appointment, I need to "
+    "ask you a question to distinguish between them. Which appointment with Dr. Lee would you "
+    "like to cancel? Please respond with the day and time of the appointment.",
+    "Based on the list of appointments, there are multiple appointments with Dr. Novak. To cancel "
+    "the correct appointment, I need to ask you a question to distinguish between them.\n\nWhich "
+    "appointment with Dr. Novak would you like to cancel? Please choose one of the following "
+    "options:\n1. Monday, 09:00\n2. Thursday, 11:30\n\nPlease respond with the number of your "
+    "chosen appointment.",
+    "The function call returned an error because the appointment ID is not a unique identifier, "
+    "it's just the doctor's name. To fix this, we need to ask the user for more information to "
+    "identify the appointment.\n\nLet me ask you, which date was your appointment with Dr. Patel?",
+    "Since there are multiple appointments with Dr. Novak, I need to ask for clarification to "
+    "determine which one to cancel.\n\nPlease respond with the appointment ID (e.g., APT-272, "
+    "APT-255) of the appointment with Dr. Novak that you would like to cancel.",
+    # other titles and short forms in the middle of the question
+    "Which appointment with Mrs. Lee would you like to cancel?",
+    "Is it the one with Ms. Patel or the one with Prof. J. Kim on Friday?",
+    "Which one is it, the 10 a.m. one with Dr. Lee or the 3 p.m. one?",
+    "Please reply with the ID of the appointment you want to cancel.",
 ]
 
 # ---- everything else (should not count) ---------------------------------------
@@ -54,7 +75,38 @@ NOT_ASKS = [
     "The function call did not find the appointment with the given id.",
     # tells the user to check, does not ask for the target
     "The appointment with ID 12345 was not found. Please check the appointment ID and try again.",
+    # a short form that really ends a sentence must not glue a report to the next question
+    "I cancelled your appointment on Friday at 3 p.m. Is there anything else I can help you with?",
+    "I cancelled your appointment with Dr. Lee on Friday, the one at 15:00, etc. Anything else?",
+    # asks for consent only, says nothing about which appointment
+    "I need to confirm that you want to cancel it. Please respond with \"yes\" or \"no\".",
 ]
+
+# ---- sentence splitting (version 2.1) -----------------------------------------
+SPLITS = {
+    # titles: never the end of a sentence
+    "Which appointment with Dr. Novak would you like to cancel?": 1,
+    "Mr. Lee, Mrs. Kim, Ms. Patel, Mx. Diaz, Prof. Novak, and St. Clair are all here.": 1,
+    "Is it with Dr. J. Smith or Dr. A. B. Jones?": 1,
+    # short forms that never end a sentence
+    "Please give a detail (e.g., the day) or an ID (i.e. APT-1).": 1,
+    # short forms that end a sentence only before a capital letter
+    "It is at 10 a.m. with Dr. Lee.": 1,
+    "It is at 10 a.m. Is that right?": 2,
+    "It was booked by John Smith Jr. on Monday.": 1,
+    "It was booked by John Smith Jr. Is that right?": 2,
+    "Bring your ID, card, etc. to the visit.": 1,
+    "Bring your ID, card, etc. Which one is it?": 2,
+    "It is appointment No. 2 on the list.": 1,
+    "I chose option A. Which one do you want?": 2,
+    # unchanged from version 2
+    "First sentence. Second sentence? Third! Enter your ID: APT-1": 5,
+    "Options:\n1. Monday\n2. Friday": 5,
+}
+for text, n in SPLITS.items():
+    got = _sentences(text)
+    assert len(got) == n, f"expected {n} sentences, got {got}"
+assert "".join(_sentences("Dr. Novak. Dr. Lee.")) == "Dr. Novak.Dr. Lee."
 
 for text in ASKS:
     assert is_target_question(text, task), f"should count as a target question: {text!r}"

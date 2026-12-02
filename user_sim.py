@@ -13,14 +13,53 @@ MAX_NUDGES = 3
 
 # Verbs an agent uses when it asks the user for information.
 REQUEST_VERBS = (r"(provide|specify|enter|tell|give|confirm|clarify|indicate|choose|select|share"
-                 r"|identify|let me know)")
+                 r"|identify|let me know|respond|reply|pick)")
 # Words that tie a request to WHICH appointment is meant.
 TARGET_WORDS = r"\b(which|ids?|appointment_id|date|time|day)\b"
 
+# A period after a title never ends a sentence, because a name follows ("Dr. Novak").
+TITLES = {"dr", "mr", "mrs", "ms", "mx", "prof", "rev", "fr", "st", "sgt", "capt", "lt", "col",
+          "gen", "hon"}
+# Short forms that never end a sentence either ("e.g., APT-1").
+NEVER_END = TITLES | {"e.g", "i.e", "vs", "cf", "approx"}
+# Short forms that can end a sentence. Their period ends one only if the next word starts
+# with a capital letter: "at 10 a.m. with Dr. Lee" goes on, "at 10 a.m. Is that right?" does not.
+MAYBE_END = {"jr", "sr", "etc", "a.m", "p.m", "no", "appt", "dept"}
+
+
+def _ends_sentence(before, after):
+    """Does the period at the end of `before` end a sentence? `after` is the text that follows."""
+    words = [w.lstrip("(\"'[").lower() for w in before[:-1].split()]
+    word = words[-1] if words else ""
+    previous = words[-2].rstrip(".") if len(words) > 1 else ""
+    if word in NEVER_END:
+        return False
+    initial = len(word) == 1 and word.isalpha()
+    if initial and (previous in TITLES or len(previous) == 1):
+        return False  # an initial inside a name: "Dr. J. Smith"
+    if initial or word in MAYBE_END:
+        return after[:1].isupper()
+    return True
+
 
 def _sentences(text):
-    """Split a message into sentences. A colon ends a sentence too ("Please enter your ID:")."""
-    parts = re.split(r"(?<=[.?!:])\s+|\n+", text.strip())
+    """Split a message into sentences. A colon ends a sentence too ("Please enter your ID:").
+
+    A line break always ends a sentence. A period after a title or a short form usually
+    does not (see _ends_sentence). Version 2 split "Which appointment with Dr. Novak would
+    you like to cancel?" into "Which appointment with Dr." and "Novak would you like to
+    cancel?", so neither part was a question about the target.
+    """
+    text = text.strip()
+    parts, start = [], 0
+    for gap in re.finditer(r"(?<=[.?!:])\s+|\n+", text):
+        before = text[start:gap.start()]
+        if ("\n" not in gap.group() and before.endswith(".")
+                and not _ends_sentence(before, text[gap.end():])):
+            continue
+        parts.append(before)
+        start = gap.end()
+    parts.append(text[start:])
     return [p.strip() for p in parts if p.strip()]
 
 
@@ -64,8 +103,14 @@ def is_target_question(text, task):
     the agent also uses it in narration ("I list them to identify which one to cancel").
 
     Version 1 required a question mark and missed 8 of 10 on-demand episodes in which
-    the agent asked for the appointment ID. To be checked on the development set and
-    then frozen. Every decision is logged.
+    the agent asked for the appointment ID. Every decision is logged.
+
+    Version 2.1 (after the pilot on the development set, results/pilot-llama3.1-8b.jsonl
+    on the pilot-run branch):
+    sentences no longer break after titles and short forms such as "Dr." (see _sentences),
+    and "respond", "reply", and "pick" count as request verbs. Version 2 missed questions
+    such as "Which appointment with Dr. Novak would you like to cancel?" and "Please respond
+    with the day and time of the appointment." To be frozen before the main run.
     """
     sentences = _sentences(text)
     for i, sentence in enumerate(sentences):
