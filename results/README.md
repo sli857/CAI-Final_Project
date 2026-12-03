@@ -4,14 +4,16 @@
 
 ## 1. 文件
 
-| 文件 | 分支 | 内容 |
-|---|---|---|
-| `results/main-llama3.1-8b.jsonl` | `main-run` | 1,440 局的完整记录，含对话（`messages`）和模拟用户每一步的判断（`user_log`） |
-| `results/main-llama3.1-8b-episodes.csv` | `main-run` | 同样 1,440 局，一行一局，已合并任务属性，不含对话。由 `export_episodes.py` 生成 |
-| `tasks_test.jsonl` | `main` 及之后 | 120 个测试任务：候选预约、目标、披露句、目标状态 |
-| `run-min-7472044.log` | `main-run` | 主实验的运行日志 |
-| `results/pilot-llama3.1-8b.jsonl` | `pilot-run` | 开发集 pilot，288 局，检测器 v2。**不能和主实验合在一起算** |
-| `results/min-llama3.1-8b.jsonl` | 各分支 | milestone 的 pipeline check，20 局，检测器 v1 |
+下面的文件都在 `main` 分支上。原来的实验分支（`main-run`、`pilot-run` 等）已在 2026-12-03 合并进 `main` 并删除，提交记录都还在。
+
+| 文件 | 内容 |
+|---|---|
+| `results/main-llama3.1-8b.jsonl` | 1,440 局的完整记录，含对话（`messages`）和模拟用户每一步的判断（`user_log`） |
+| `results/main-llama3.1-8b-episodes.csv` | 同样 1,440 局，一行一局，已合并任务属性，不含对话。由 `export_episodes.py` 生成 |
+| `tasks_test.jsonl` | 120 个测试任务：候选预约、目标、披露句、目标状态 |
+| `run-min-7472044.log` | 主实验的运行日志 |
+| `results/pilot-llama3.1-8b.jsonl` | 开发集 pilot，288 局，检测器 v2。**不能和主实验合在一起算** |
+| `results/min-llama3.1-8b.jsonl` | milestone 的 pipeline check，20 局，检测器 v1 |
 
 ## 2. 实验设置
 
