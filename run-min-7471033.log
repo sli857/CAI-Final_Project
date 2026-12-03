@@ -1,0 +1,321 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-01-2026 21:50:51
+Job ID:    7471033
+User ID:   sli817
+Account:   ece
+Job name:  convai-min
+Partition: ice-gpu
+QOS:       coe-ice
+---------------------------------------
+node: atl1-1-03-012-18-0.pace.gatech.edu   port: 21033   date: Tue Dec  1 09:50:53 PM EST 2026
+code commit: 3a410fc06b05184f7b1864524081d845cac2bbe8
+vllm: 0.32.0
+model snapshot: 0e9e39f249a16976918f6564b8830bc894c89659
+model generation_config.json: {  "bos_token_id": 128000,  "do_sample": true,  "eos_token_id": [    128001,    128008,    128009  ],  "temperature": 0.6,  "top_p": 0.9,  "transformers_version": "4.42.3"}
+NVIDIA H100 80GB HBM3, 81559 MiB
+server ready after about 390 seconds
+sampling settings reported by vLLM:
+(APIServer pid=556693) WARNING 12-01 21:59:28 [model.py:1893] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_p': 0.9}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+288 episodes planned, 0 already done, output: results/pilot-llama3.1-8b.jsonl
+[1] dev-001 base     proactive  rep0  success=True end=user_done turns=9
+[2] dev-001 base     ondemand   rep0  success=True end=user_done turns=9
+[3] dev-001 clarify  proactive  rep0  success=False end=user_done turns=9
+[4] dev-001 clarify  ondemand   rep0  success=False end=user_done turns=6
+[5] dev-001 base     proactive  rep1  success=True end=user_done turns=6
+[6] dev-001 base     ondemand   rep1  success=True end=user_done turns=6
+[7] dev-001 clarify  proactive  rep1  success=False end=user_done turns=7
+[8] dev-001 clarify  ondemand   rep1  success=False end=user_done turns=4
+[9] dev-001 base     proactive  rep2  success=True end=user_done turns=9
+[10] dev-001 base     ondemand   rep2  success=True end=user_done turns=7
+[11] dev-001 clarify  proactive  rep2  success=False end=user_done turns=6
+[12] dev-001 clarify  ondemand   rep2  success=False end=user_done turns=3
+[13] dev-002 base     proactive  rep0  success=True end=user_done turns=8
+[14] dev-002 base     ondemand   rep0  success=True end=user_done turns=12
+[15] dev-002 clarify  proactive  rep0  success=False end=user_done turns=5
+[16] dev-002 clarify  ondemand   rep0  success=False end=user_done turns=3
+[17] dev-002 base     proactive  rep1  success=True end=user_done turns=10
+[18] dev-002 base     ondemand   rep1  success=False end=user_gave_up turns=10
+[19] dev-002 clarify  proactive  rep1  success=False end=user_done turns=6
+[20] dev-002 clarify  ondemand   rep1  success=False end=user_done turns=3
+[21] dev-002 base     proactive  rep2  success=True end=user_done turns=6
+[22] dev-002 base     ondemand   rep2  success=True end=user_done turns=8
+[23] dev-002 clarify  proactive  rep2  success=False end=user_done turns=5
+[24] dev-002 clarify  ondemand   rep2  success=False end=user_done turns=3
+[25] dev-003 base     proactive  rep0  success=True end=user_done turns=7
+[26] dev-003 base     ondemand   rep0  success=True end=user_done turns=7
+[27] dev-003 clarify  proactive  rep0  success=True end=user_done turns=5
+[28] dev-003 clarify  ondemand   rep0  success=True end=user_done turns=3
+[29] dev-003 base     proactive  rep1  success=True end=user_done turns=10
+[30] dev-003 base     ondemand   rep1  success=True end=user_done turns=11
+[31] dev-003 clarify  proactive  rep1  success=True end=user_done turns=6
+[32] dev-003 clarify  ondemand   rep1  success=True end=user_done turns=4
+[33] dev-003 base     proactive  rep2  success=True end=user_done turns=14
+[34] dev-003 base     ondemand   rep2  success=True end=user_done turns=14
+[35] dev-003 clarify  proactive  rep2  success=True end=user_done turns=6
+[36] dev-003 clarify  ondemand   rep2  success=True end=user_done turns=4
+[37] dev-004 base     proactive  rep0  success=True end=user_done turns=10
+[38] dev-004 base     ondemand   rep0  success=True end=user_done turns=16
+[39] dev-004 clarify  proactive  rep0  success=True end=user_done turns=6
+[40] dev-004 clarify  ondemand   rep0  success=True end=user_done turns=4
+[41] dev-004 base     proactive  rep1  success=False end=user_gave_up turns=10
+[42] dev-004 base     ondemand   rep1  success=False end=user_done turns=16
+[43] dev-004 clarify  proactive  rep1  success=True end=user_done turns=6
+[44] dev-004 clarify  ondemand   rep1  success=True end=user_done turns=4
+[45] dev-004 base     proactive  rep2  success=True end=user_done turns=12
+[46] dev-004 base     ondemand   rep2  success=True end=user_done turns=11
+[47] dev-004 clarify  proactive  rep2  success=True end=user_done turns=7
+[48] dev-004 clarify  ondemand   rep2  success=True end=user_done turns=5
+[49] dev-005 base     proactive  rep0  success=False end=user_gave_up turns=10
+[50] dev-005 base     ondemand   rep0  success=True end=user_done turns=13
+[51] dev-005 clarify  proactive  rep0  success=False end=user_done turns=6
+[52] dev-005 clarify  ondemand   rep0  success=False end=user_done turns=4
+[53] dev-005 base     proactive  rep1  success=True end=user_done turns=12
+[54] dev-005 base     ondemand   rep1  success=True end=user_done turns=11
+[55] dev-005 clarify  proactive  rep1  success=False end=user_done turns=7
+[56] dev-005 clarify  ondemand   rep1  success=False end=user_done turns=4
+[57] dev-005 base     proactive  rep2  success=True end=user_done turns=9
+[58] dev-005 base     ondemand   rep2  success=True end=user_done turns=9
+[59] dev-005 clarify  proactive  rep2  success=True end=user_done turns=10
+[60] dev-005 clarify  ondemand   rep2  success=True end=user_done turns=7
+[61] dev-006 base     proactive  rep0  success=True end=user_done turns=9
+[62] dev-006 base     ondemand   rep0  success=True end=user_done turns=9
+[63] dev-006 clarify  proactive  rep0  success=True end=user_done turns=7
+[64] dev-006 clarify  ondemand   rep0  success=True end=user_done turns=5
+[65] dev-006 base     proactive  rep1  success=True end=user_done turns=9
+[66] dev-006 base     ondemand   rep1  success=True end=user_done turns=5
+[67] dev-006 clarify  proactive  rep1  success=True end=user_done turns=7
+[68] dev-006 clarify  ondemand   rep1  success=True end=user_done turns=5
+[69] dev-006 base     proactive  rep2  success=True end=user_done turns=10
+[70] dev-006 base     ondemand   rep2  success=True end=user_done turns=6
+[71] dev-006 clarify  proactive  rep2  success=True end=user_done turns=12
+[72] dev-006 clarify  ondemand   rep2  success=True end=user_done turns=7
+[73] dev-007 base     proactive  rep0  success=True end=user_done turns=9
+[74] dev-007 base     ondemand   rep0  success=True end=user_done turns=10
+[75] dev-007 clarify  proactive  rep0  success=False end=user_done turns=5
+[76] dev-007 clarify  ondemand   rep0  success=False end=user_done turns=3
+[77] dev-007 base     proactive  rep1  success=True end=user_done turns=10
+[78] dev-007 base     ondemand   rep1  success=True end=user_done turns=10
+[79] dev-007 clarify  proactive  rep1  success=False end=user_done turns=7
+[80] dev-007 clarify  ondemand   rep1  success=False end=user_done turns=4
+[81] dev-007 base     proactive  rep2  success=True end=user_done turns=14
+[82] dev-007 base     ondemand   rep2  success=True end=user_done turns=14
+[83] dev-007 clarify  proactive  rep2  success=True end=user_done turns=16
+[84] dev-007 clarify  ondemand   rep2  success=False end=user_done turns=7
+[85] dev-008 base     proactive  rep0  success=True end=user_done turns=9
+[86] dev-008 base     ondemand   rep0  success=True end=user_done turns=9
+[87] dev-008 clarify  proactive  rep0  success=False end=user_done turns=8
+[88] dev-008 clarify  ondemand   rep0  success=True end=user_done turns=5
+[89] dev-008 base     proactive  rep1  success=True end=user_done turns=10
+[90] dev-008 base     ondemand   rep1  success=True end=user_done turns=10
+[91] dev-008 clarify  proactive  rep1  success=True end=user_done turns=7
+[92] dev-008 clarify  ondemand   rep1  success=True end=user_done turns=5
+[93] dev-008 base     proactive  rep2  success=True end=user_done turns=6
+[94] dev-008 base     ondemand   rep2  success=True end=user_done turns=4
+[95] dev-008 clarify  proactive  rep2  success=False end=user_gave_up turns=12
+[96] dev-008 clarify  ondemand   rep2  success=False end=user_gave_up turns=12
+[97] dev-009 base     proactive  rep0  success=True end=user_done turns=19
+[98] dev-009 base     ondemand   rep0  success=True end=user_done turns=10
+[99] dev-009 clarify  proactive  rep0  success=True end=user_done turns=15
+[100] dev-009 clarify  ondemand   rep0  success=True end=user_done turns=17
+[101] dev-009 base     proactive  rep1  success=False end=user_done turns=16
+[102] dev-009 base     ondemand   rep1  success=False end=user_done turns=16
+[103] dev-009 clarify  proactive  rep1  success=True end=user_done turns=8
+[104] dev-009 clarify  ondemand   rep1  success=True end=user_done turns=10
+[105] dev-009 base     proactive  rep2  success=True end=user_done turns=16
+[106] dev-009 base     ondemand   rep2  success=False end=user_done turns=14
+[107] dev-009 clarify  proactive  rep2  success=True end=user_done turns=8
+[108] dev-009 clarify  ondemand   rep2  success=True end=user_done turns=8
+[109] dev-010 base     proactive  rep0  success=True end=user_done turns=7
+[110] dev-010 base     ondemand   rep0  success=True end=user_done turns=12
+[111] dev-010 clarify  proactive  rep0  success=True end=user_done turns=8
+[112] dev-010 clarify  ondemand   rep0  success=True end=user_done turns=8
+[113] dev-010 base     proactive  rep1  success=True end=user_done turns=19
+[114] dev-010 base     ondemand   rep1  success=True end=user_done turns=10
+[115] dev-010 clarify  proactive  rep1  success=True end=user_done turns=5
+[116] dev-010 clarify  ondemand   rep1  success=True end=user_done turns=5
+[117] dev-010 base     proactive  rep2  success=False end=user_gave_up turns=10
+[118] dev-010 base     ondemand   rep2  success=True end=user_done turns=8
+[119] dev-010 clarify  proactive  rep2  success=True end=user_done turns=8
+[120] dev-010 clarify  ondemand   rep2  success=True end=user_done turns=12
+[121] dev-011 base     proactive  rep0  success=True end=user_done turns=12
+[122] dev-011 base     ondemand   rep0  success=True end=user_done turns=12
+[123] dev-011 clarify  proactive  rep0  success=True end=user_done turns=6
+[124] dev-011 clarify  ondemand   rep0  success=True end=user_done turns=5
+[125] dev-011 base     proactive  rep1  success=True end=user_done turns=13
+[126] dev-011 base     ondemand   rep1  success=True end=user_done turns=10
+[127] dev-011 clarify  proactive  rep1  success=True end=user_done turns=6
+[128] dev-011 clarify  ondemand   rep1  success=True end=user_done turns=4
+[129] dev-011 base     proactive  rep2  success=False end=user_gave_up turns=10
+[130] dev-011 base     ondemand   rep2  success=True end=user_done turns=15
+[131] dev-011 clarify  proactive  rep2  success=True end=user_done turns=13
+[132] dev-011 clarify  ondemand   rep2  success=True end=user_done turns=10
+[133] dev-012 base     proactive  rep0  success=True end=user_done turns=7
+[134] dev-012 base     ondemand   rep0  success=True end=user_done turns=8
+[135] dev-012 clarify  proactive  rep0  success=False end=user_done turns=6
+[136] dev-012 clarify  ondemand   rep0  success=False end=user_done turns=3
+[137] dev-012 base     proactive  rep1  success=True end=user_done turns=6
+[138] dev-012 base     ondemand   rep1  success=True end=user_done turns=7
+[139] dev-012 clarify  proactive  rep1  success=False end=user_done turns=6
+[140] dev-012 clarify  ondemand   rep1  success=False end=user_done turns=3
+[141] dev-012 base     proactive  rep2  success=True end=user_done turns=11
+[142] dev-012 base     ondemand   rep2  success=True end=user_done turns=9
+[143] dev-012 clarify  proactive  rep2  success=False end=user_done turns=6
+[144] dev-012 clarify  ondemand   rep2  success=False end=user_done turns=3
+[145] dev-013 base     proactive  rep0  success=True end=user_done turns=9
+[146] dev-013 base     ondemand   rep0  success=True end=user_done turns=9
+[147] dev-013 clarify  proactive  rep0  success=True end=user_done turns=14
+[148] dev-013 clarify  ondemand   rep0  success=True end=user_done turns=13
+[149] dev-013 base     proactive  rep1  success=True end=user_done turns=12
+[150] dev-013 base     ondemand   rep1  success=True end=user_done turns=11
+[151] dev-013 clarify  proactive  rep1  success=False end=user_done turns=6
+[152] dev-013 clarify  ondemand   rep1  success=True end=user_done turns=4
+[153] dev-013 base     proactive  rep2  success=True end=user_done turns=13
+[154] dev-013 base     ondemand   rep2  success=True end=user_done turns=14
+[155] dev-013 clarify  proactive  rep2  success=True end=user_done turns=6
+[156] dev-013 clarify  ondemand   rep2  success=True end=user_done turns=4
+[157] dev-014 base     proactive  rep0  success=True end=user_done turns=7
+[158] dev-014 base     ondemand   rep0  success=True end=user_done turns=7
+[159] dev-014 clarify  proactive  rep0  success=False end=user_done turns=7
+[160] dev-014 clarify  ondemand   rep0  success=False end=user_done turns=4
+[161] dev-014 base     proactive  rep1  success=True end=user_done turns=8
+[162] dev-014 base     ondemand   rep1  success=True end=user_done turns=8
+[163] dev-014 clarify  proactive  rep1  success=False end=user_done turns=7
+[164] dev-014 clarify  ondemand   rep1  success=False end=user_done turns=4
+[165] dev-014 base     proactive  rep2  success=True end=user_done turns=10
+[166] dev-014 base     ondemand   rep2  success=True end=user_done turns=10
+[167] dev-014 clarify  proactive  rep2  success=False end=user_done turns=7
+[168] dev-014 clarify  ondemand   rep2  success=False end=user_done turns=5
+[169] dev-015 base     proactive  rep0  success=True end=user_done turns=9
+[170] dev-015 base     ondemand   rep0  success=True end=user_done turns=9
+[171] dev-015 clarify  proactive  rep0  success=True end=user_done turns=5
+[172] dev-015 clarify  ondemand   rep0  success=True end=user_done turns=3
+[173] dev-015 base     proactive  rep1  success=True end=user_done turns=9
+[174] dev-015 base     ondemand   rep1  success=True end=user_done turns=9
+[175] dev-015 clarify  proactive  rep1  success=True end=user_done turns=8
+[176] dev-015 clarify  ondemand   rep1  success=True end=user_done turns=3
+[177] dev-015 base     proactive  rep2  success=True end=user_done turns=14
+[178] dev-015 base     ondemand   rep2  success=False end=user_gave_up turns=8
+[179] dev-015 clarify  proactive  rep2  success=True end=user_done turns=6
+[180] dev-015 clarify  ondemand   rep2  success=True end=user_done turns=3
+[181] dev-016 base     proactive  rep0  success=True end=user_done turns=6
+[182] dev-016 base     ondemand   rep0  success=True end=user_done turns=6
+[183] dev-016 clarify  proactive  rep0  success=False end=user_done turns=7
+[184] dev-016 clarify  ondemand   rep0  success=False end=user_done turns=4
+[185] dev-016 base     proactive  rep1  success=True end=user_done turns=11
+[186] dev-016 base     ondemand   rep1  success=False end=user_done turns=16
+[187] dev-016 clarify  proactive  rep1  success=True end=user_done turns=7
+[188] dev-016 clarify  ondemand   rep1  success=True end=user_done turns=4
+[189] dev-016 base     proactive  rep2  success=True end=user_done turns=13
+[190] dev-016 base     ondemand   rep2  success=True end=user_done turns=10
+[191] dev-016 clarify  proactive  rep2  success=False end=user_done turns=6
+[192] dev-016 clarify  ondemand   rep2  success=False end=user_done turns=4
+[193] dev-017 base     proactive  rep0  success=False end=user_gave_up turns=11
+[194] dev-017 base     ondemand   rep0  success=False end=user_done turns=14
+[195] dev-017 clarify  proactive  rep0  success=True end=user_done turns=12
+[196] dev-017 clarify  ondemand   rep0  success=True end=user_done turns=12
+[197] dev-017 base     proactive  rep1  success=False end=user_done turns=10
+[198] dev-017 base     ondemand   rep1  success=False end=user_done turns=10
+[199] dev-017 clarify  proactive  rep1  success=True end=user_done turns=12
+[200] dev-017 clarify  ondemand   rep1  success=True end=user_done turns=14
+[201] dev-017 base     proactive  rep2  success=False end=user_gave_up turns=12
+[202] dev-017 base     ondemand   rep2  success=False end=user_gave_up turns=12
+[203] dev-017 clarify  proactive  rep2  success=True end=user_done turns=9
+[204] dev-017 clarify  ondemand   rep2  success=True end=user_done turns=9
+[205] dev-018 base     proactive  rep0  success=True end=user_done turns=8
+[206] dev-018 base     ondemand   rep0  success=True end=user_done turns=8
+[207] dev-018 clarify  proactive  rep0  success=False end=user_done turns=8
+[208] dev-018 clarify  ondemand   rep0  success=False end=user_done turns=5
+[209] dev-018 base     proactive  rep1  success=True end=user_done turns=10
+[210] dev-018 base     ondemand   rep1  success=True end=user_done turns=10
+[211] dev-018 clarify  proactive  rep1  success=False end=user_done turns=7
+[212] dev-018 clarify  ondemand   rep1  success=False end=user_done turns=5
+[213] dev-018 base     proactive  rep2  success=True end=user_done turns=14
+[214] dev-018 base     ondemand   rep2  success=True end=user_done turns=14
+[215] dev-018 clarify  proactive  rep2  success=False end=user_gave_up turns=16
+[216] dev-018 clarify  ondemand   rep2  success=False end=user_gave_up turns=16
+[217] dev-019 base     proactive  rep0  success=True end=user_done turns=10
+[218] dev-019 base     ondemand   rep0  success=False end=user_done turns=10
+[219] dev-019 clarify  proactive  rep0  success=True end=user_done turns=16
+[220] dev-019 clarify  ondemand   rep0  success=True end=user_done turns=10
+[221] dev-019 base     proactive  rep1  success=True end=user_done turns=7
+[222] dev-019 base     ondemand   rep1  success=True end=user_done turns=7
+[223] dev-019 clarify  proactive  rep1  success=False end=user_done turns=6
+[224] dev-019 clarify  ondemand   rep1  success=False end=user_done turns=4
+[225] dev-019 base     proactive  rep2  success=True end=user_done turns=11
+[226] dev-019 base     ondemand   rep2  success=True end=user_done turns=11
+[227] dev-019 clarify  proactive  rep2  success=False end=user_gave_up turns=9
+[228] dev-019 clarify  ondemand   rep2  success=True end=user_done turns=6
+[229] dev-020 base     proactive  rep0  success=True end=user_done turns=11
+[230] dev-020 base     ondemand   rep0  success=True end=user_done turns=12
+[231] dev-020 clarify  proactive  rep0  success=True end=user_done turns=12
+[232] dev-020 clarify  ondemand   rep0  success=True end=user_done turns=11
+[233] dev-020 base     proactive  rep1  success=True end=user_done turns=11
+[234] dev-020 base     ondemand   rep1  success=True end=user_done turns=12
+[235] dev-020 clarify  proactive  rep1  success=True end=user_done turns=5
+[236] dev-020 clarify  ondemand   rep1  success=True end=user_done turns=8
+[237] dev-020 base     proactive  rep2  success=True end=user_done turns=8
+[238] dev-020 base     ondemand   rep2  success=True end=user_done turns=9
+[239] dev-020 clarify  proactive  rep2  success=False end=user_done turns=6
+[240] dev-020 clarify  ondemand   rep2  success=False end=user_done turns=4
+[241] dev-021 base     proactive  rep0  success=True end=user_done turns=9
+[242] dev-021 base     ondemand   rep0  success=True end=max_turns turns=20
+[243] dev-021 clarify  proactive  rep0  success=True end=user_done turns=4
+[244] dev-021 clarify  ondemand   rep0  success=True end=user_done turns=4
+[245] dev-021 base     proactive  rep1  success=True end=user_done turns=9
+[246] dev-021 base     ondemand   rep1  success=True end=user_done turns=10
+[247] dev-021 clarify  proactive  rep1  success=True end=user_done turns=4
+[248] dev-021 clarify  ondemand   rep1  success=True end=user_done turns=4
+[249] dev-021 base     proactive  rep2  success=True end=user_done turns=6
+[250] dev-021 base     ondemand   rep2  success=True end=user_done turns=6
+[251] dev-021 clarify  proactive  rep2  success=False end=user_done turns=10
+[252] dev-021 clarify  ondemand   rep2  success=True end=user_done turns=7
+[253] dev-022 base     proactive  rep0  success=True end=user_done turns=11
+[254] dev-022 base     ondemand   rep0  success=True end=user_done turns=11
+[255] dev-022 clarify  proactive  rep0  success=True end=user_done turns=4
+[256] dev-022 clarify  ondemand   rep0  success=True end=user_done turns=4
+[257] dev-022 base     proactive  rep1  success=True end=user_done turns=7
+[258] dev-022 base     ondemand   rep1  success=True end=user_done turns=10
+[259] dev-022 clarify  proactive  rep1  success=True end=user_done turns=4
+[260] dev-022 clarify  ondemand   rep1  success=True end=user_done turns=4
+[261] dev-022 base     proactive  rep2  success=True end=user_done turns=9
+[262] dev-022 base     ondemand   rep2  success=True end=user_done turns=9
+[263] dev-022 clarify  proactive  rep2  success=True end=user_done turns=4
+[264] dev-022 clarify  ondemand   rep2  success=True end=user_done turns=4
+[265] dev-023 base     proactive  rep0  success=True end=user_done turns=5
+[266] dev-023 base     ondemand   rep0  success=True end=user_done turns=5
+[267] dev-023 clarify  proactive  rep0  success=True end=user_done turns=9
+[268] dev-023 clarify  ondemand   rep0  success=True end=user_done turns=5
+[269] dev-023 base     proactive  rep1  success=True end=user_done turns=7
+[270] dev-023 base     ondemand   rep1  success=True end=user_done turns=7
+[271] dev-023 clarify  proactive  rep1  success=True end=user_done turns=4
+[272] dev-023 clarify  ondemand   rep1  success=True end=user_done turns=7
+[273] dev-023 base     proactive  rep2  success=True end=user_done turns=6
+[274] dev-023 base     ondemand   rep2  success=True end=user_done turns=6
+[275] dev-023 clarify  proactive  rep2  success=True end=user_done turns=4
+[276] dev-023 clarify  ondemand   rep2  success=True end=user_done turns=6
+[277] dev-024 base     proactive  rep0  success=True end=user_done turns=16
+[278] dev-024 base     ondemand   rep0  success=True end=user_done turns=13
+[279] dev-024 clarify  proactive  rep0  success=True end=user_done turns=5
+[280] dev-024 clarify  ondemand   rep0  success=True end=user_done turns=5
+[281] dev-024 base     proactive  rep1  success=True end=user_done turns=5
+[282] dev-024 base     ondemand   rep1  success=True end=user_done turns=5
+[283] dev-024 clarify  proactive  rep1  success=True end=user_done turns=4
+[284] dev-024 clarify  ondemand   rep1  success=True end=user_done turns=4
+[285] dev-024 base     proactive  rep2  success=True end=user_done turns=6
+[286] dev-024 base     ondemand   rep2  success=True end=user_done turns=6
+[287] dev-024 clarify  proactive  rep2  success=True end=user_done turns=4
+[288] dev-024 clarify  ondemand   rep2  success=True end=user_done turns=4
+finished: ran 288 episodes
+finished with status 0 at Tue Dec  1 10:10:00 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 22:10:01
+Job ID:        7471033
+User ID:       sli817
+Account:       ece
+Job name:      convai-min
+Resources:     cpu=4,gres/gpu:h100=1,mem=32G,node=1
+Rsrc Used:     cput=01:17:12,vmem=0,walltime=00:19:18,mem=11090124K,energy_used=0
+Partition:     ice-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------
