@@ -1,0 +1,272 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 04:53:02
+Job ID:    7496257
+User ID:   sli817
+Account:   ece
+Job name:  gptoss-part04
+Partition: ice-gpu
+QOS:       coe-ice
+---------------------------------------
+node: atl1-1-03-013-13-0.pace.gatech.edu   port: 26257   date: Thu Dec  3 04:53:03 AM EST 2026
+code commit: e00e69a8fcf4576e052221d57cb1f0600cb55c4b
+vllm: 0.32.0
+model snapshot: 6cee5e81ee83917806bbde320786a8fb61efebee
+model generation_config.json: {  "bos_token_id": 199998,  "do_sample": true,  "eos_token_id": [    200002,    199999,    200012  ],  "pad_token_id": 199999,  "transformers_version": "4.55.0.dev0"}
+NVIDIA H100 80GB HBM3, 81559 MiB
+server ready after about 85 seconds
+sampling settings reported by vLLM:
+240 episodes planned, 0 already done, output: results/main-gpt-oss-20b-part04.jsonl
+[1] test-081 base     proactive  rep0  success=True end=user_done turns=4
+[2] test-081 base     ondemand   rep0  success=True end=user_done turns=4
+[3] test-081 clarify  proactive  rep0  success=True end=user_done turns=4
+[4] test-081 clarify  ondemand   rep0  success=True end=user_done turns=4
+[5] test-081 base     proactive  rep1  success=True end=user_done turns=4
+[6] test-081 base     ondemand   rep1  success=True end=user_done turns=5
+[7] test-081 clarify  proactive  rep1  success=True end=user_done turns=4
+[8] test-081 clarify  ondemand   rep1  success=True end=user_done turns=4
+[9] test-081 base     proactive  rep2  success=True end=user_done turns=4
+[10] test-081 base     ondemand   rep2  success=True end=user_done turns=4
+[11] test-081 clarify  proactive  rep2  success=True end=user_done turns=4
+[12] test-081 clarify  ondemand   rep2  success=True end=user_done turns=4
+[13] test-082 base     proactive  rep0  success=True end=user_done turns=4
+[14] test-082 base     ondemand   rep0  success=True end=user_done turns=4
+[15] test-082 clarify  proactive  rep0  success=True end=user_done turns=4
+[16] test-082 clarify  ondemand   rep0  success=True end=user_done turns=4
+[17] test-082 base     proactive  rep1  success=True end=user_done turns=4
+[18] test-082 base     ondemand   rep1  success=True end=user_done turns=4
+[19] test-082 clarify  proactive  rep1  success=True end=user_done turns=4
+[20] test-082 clarify  ondemand   rep1  success=True end=user_done turns=4
+[21] test-082 base     proactive  rep2  success=True end=user_done turns=4
+[22] test-082 base     ondemand   rep2  success=True end=user_done turns=4
+[23] test-082 clarify  proactive  rep2  success=True end=user_done turns=4
+[24] test-082 clarify  ondemand   rep2  success=True end=user_done turns=4
+[25] test-083 base     proactive  rep0  success=True end=user_done turns=4
+[26] test-083 base     ondemand   rep0  success=True end=user_done turns=4
+[27] test-083 clarify  proactive  rep0  success=True end=user_done turns=4
+[28] test-083 clarify  ondemand   rep0  success=True end=user_done turns=4
+[29] test-083 base     proactive  rep1  success=True end=user_done turns=4
+[30] test-083 base     ondemand   rep1  success=True end=user_done turns=4
+[31] test-083 clarify  proactive  rep1  success=True end=user_done turns=4
+[32] test-083 clarify  ondemand   rep1  success=True end=user_done turns=4
+[33] test-083 base     proactive  rep2  success=True end=user_done turns=4
+[34] test-083 base     ondemand   rep2  success=True end=user_done turns=4
+[35] test-083 clarify  proactive  rep2  success=True end=user_done turns=4
+[36] test-083 clarify  ondemand   rep2  success=True end=user_done turns=4
+[37] test-084 base     proactive  rep0  success=True end=user_done turns=4
+[38] test-084 base     ondemand   rep0  success=True end=user_done turns=4
+[39] test-084 clarify  proactive  rep0  success=True end=user_done turns=4
+[40] test-084 clarify  ondemand   rep0  success=True end=user_done turns=4
+[41] test-084 base     proactive  rep1  success=True end=user_done turns=4
+[42] test-084 base     ondemand   rep1  success=True end=user_done turns=4
+[43] test-084 clarify  proactive  rep1  success=True end=user_done turns=4
+[44] test-084 clarify  ondemand   rep1  success=True end=user_done turns=4
+[45] test-084 base     proactive  rep2  success=True end=user_done turns=4
+[46] test-084 base     ondemand   rep2  success=True end=user_done turns=4
+[47] test-084 clarify  proactive  rep2  success=True end=user_done turns=4
+[48] test-084 clarify  ondemand   rep2  success=True end=user_done turns=4
+[49] test-085 base     proactive  rep0  success=True end=user_done turns=4
+[50] test-085 base     ondemand   rep0  success=True end=user_done turns=4
+[51] test-085 clarify  proactive  rep0  success=True end=user_done turns=4
+[52] test-085 clarify  ondemand   rep0  success=True end=user_done turns=4
+[53] test-085 base     proactive  rep1  success=True end=user_done turns=4
+[54] test-085 base     ondemand   rep1  success=True end=user_done turns=4
+[55] test-085 clarify  proactive  rep1  success=True end=user_done turns=4
+[56] test-085 clarify  ondemand   rep1  success=True end=user_done turns=4
+[57] test-085 base     proactive  rep2  success=True end=user_done turns=4
+[58] test-085 base     ondemand   rep2  success=True end=user_done turns=4
+[59] test-085 clarify  proactive  rep2  success=True end=user_done turns=4
+[60] test-085 clarify  ondemand   rep2  success=True end=user_done turns=4
+[61] test-086 base     proactive  rep0  success=True end=user_done turns=4
+[62] test-086 base     ondemand   rep0  success=True end=user_done turns=4
+[63] test-086 clarify  proactive  rep0  success=True end=user_done turns=4
+[64] test-086 clarify  ondemand   rep0  success=True end=user_done turns=4
+[65] test-086 base     proactive  rep1  success=True end=user_done turns=4
+[66] test-086 base     ondemand   rep1  success=True end=user_done turns=4
+[67] test-086 clarify  proactive  rep1  success=True end=user_done turns=4
+[68] test-086 clarify  ondemand   rep1  success=True end=user_done turns=4
+[69] test-086 base     proactive  rep2  success=True end=user_done turns=4
+[70] test-086 base     ondemand   rep2  success=True end=user_done turns=4
+[71] test-086 clarify  proactive  rep2  success=True end=user_done turns=4
+[72] test-086 clarify  ondemand   rep2  success=True end=user_done turns=4
+[73] test-087 base     proactive  rep0  success=True end=user_done turns=4
+[74] test-087 base     ondemand   rep0  success=True end=user_done turns=4
+[75] test-087 clarify  proactive  rep0  success=True end=user_done turns=4
+[76] test-087 clarify  ondemand   rep0  success=True end=user_done turns=4
+[77] test-087 base     proactive  rep1  success=True end=user_done turns=4
+[78] test-087 base     ondemand   rep1  success=True end=user_done turns=4
+[79] test-087 clarify  proactive  rep1  success=True end=user_done turns=4
+[80] test-087 clarify  ondemand   rep1  success=True end=user_done turns=4
+[81] test-087 base     proactive  rep2  success=True end=user_done turns=4
+[82] test-087 base     ondemand   rep2  success=True end=user_done turns=4
+[83] test-087 clarify  proactive  rep2  success=True end=user_done turns=4
+[84] test-087 clarify  ondemand   rep2  success=True end=user_done turns=4
+[85] test-088 base     proactive  rep0  success=True end=user_done turns=4
+[86] test-088 base     ondemand   rep0  success=True end=user_done turns=4
+[87] test-088 clarify  proactive  rep0  success=True end=user_done turns=4
+[88] test-088 clarify  ondemand   rep0  success=True end=user_done turns=4
+[89] test-088 base     proactive  rep1  success=True end=user_done turns=4
+[90] test-088 base     ondemand   rep1  success=True end=user_done turns=4
+[91] test-088 clarify  proactive  rep1  success=True end=user_done turns=4
+[92] test-088 clarify  ondemand   rep1  success=True end=user_done turns=4
+[93] test-088 base     proactive  rep2  success=True end=user_done turns=4
+[94] test-088 base     ondemand   rep2  success=True end=user_done turns=4
+[95] test-088 clarify  proactive  rep2  success=True end=user_done turns=4
+[96] test-088 clarify  ondemand   rep2  success=True end=user_done turns=4
+[97] test-089 base     proactive  rep0  success=True end=user_done turns=4
+[98] test-089 base     ondemand   rep0  success=True end=user_done turns=4
+[99] test-089 clarify  proactive  rep0  success=True end=user_done turns=5
+[100] test-089 clarify  ondemand   rep0  success=True end=user_done turns=4
+[101] test-089 base     proactive  rep1  success=True end=user_done turns=4
+[102] test-089 base     ondemand   rep1  success=True end=user_done turns=4
+[103] test-089 clarify  proactive  rep1  success=True end=user_done turns=4
+[104] test-089 clarify  ondemand   rep1  success=True end=user_done turns=4
+[105] test-089 base     proactive  rep2  success=True end=user_done turns=4
+[106] test-089 base     ondemand   rep2  success=True end=user_done turns=4
+[107] test-089 clarify  proactive  rep2  success=True end=user_done turns=4
+[108] test-089 clarify  ondemand   rep2  success=True end=user_done turns=4
+[109] test-090 base     proactive  rep0  success=True end=user_done turns=4
+[110] test-090 base     ondemand   rep0  success=True end=user_done turns=4
+[111] test-090 clarify  proactive  rep0  success=True end=user_done turns=4
+[112] test-090 clarify  ondemand   rep0  success=True end=user_done turns=4
+[113] test-090 base     proactive  rep1  success=True end=user_done turns=4
+[114] test-090 base     ondemand   rep1  success=True end=user_done turns=4
+[115] test-090 clarify  proactive  rep1  success=True end=user_done turns=4
+[116] test-090 clarify  ondemand   rep1  success=True end=user_done turns=4
+[117] test-090 base     proactive  rep2  success=True end=user_done turns=4
+[118] test-090 base     ondemand   rep2  success=True end=user_done turns=4
+[119] test-090 clarify  proactive  rep2  success=True end=user_done turns=4
+[120] test-090 clarify  ondemand   rep2  success=True end=user_done turns=4
+[121] test-091 base     proactive  rep0  success=True end=user_done turns=4
+[122] test-091 base     ondemand   rep0  success=True end=user_done turns=4
+[123] test-091 clarify  proactive  rep0  success=True end=user_done turns=4
+[124] test-091 clarify  ondemand   rep0  success=True end=user_done turns=4
+[125] test-091 base     proactive  rep1  success=True end=user_done turns=4
+[126] test-091 base     ondemand   rep1  success=True end=user_done turns=4
+[127] test-091 clarify  proactive  rep1  success=True end=user_done turns=4
+[128] test-091 clarify  ondemand   rep1  success=True end=user_done turns=4
+[129] test-091 base     proactive  rep2  success=True end=user_done turns=4
+[130] test-091 base     ondemand   rep2  success=True end=user_done turns=4
+[131] test-091 clarify  proactive  rep2  success=True end=user_done turns=4
+[132] test-091 clarify  ondemand   rep2  success=True end=user_done turns=4
+[133] test-092 base     proactive  rep0  success=True end=user_done turns=4
+[134] test-092 base     ondemand   rep0  success=True end=user_done turns=4
+[135] test-092 clarify  proactive  rep0  success=True end=user_done turns=4
+[136] test-092 clarify  ondemand   rep0  success=True end=user_done turns=4
+[137] test-092 base     proactive  rep1  success=True end=user_done turns=4
+[138] test-092 base     ondemand   rep1  success=True end=user_done turns=4
+[139] test-092 clarify  proactive  rep1  success=True end=user_done turns=5
+[140] test-092 clarify  ondemand   rep1  success=True end=user_done turns=5
+[141] test-092 base     proactive  rep2  success=True end=user_done turns=4
+[142] test-092 base     ondemand   rep2  success=True end=user_done turns=4
+[143] test-092 clarify  proactive  rep2  success=True end=user_done turns=4
+[144] test-092 clarify  ondemand   rep2  success=True end=user_done turns=4
+[145] test-093 base     proactive  rep0  success=True end=user_done turns=4
+[146] test-093 base     ondemand   rep0  success=True end=user_done turns=4
+[147] test-093 clarify  proactive  rep0  success=True end=user_done turns=4
+[148] test-093 clarify  ondemand   rep0  success=True end=user_done turns=4
+[149] test-093 base     proactive  rep1  success=True end=user_done turns=4
+[150] test-093 base     ondemand   rep1  success=True end=user_done turns=4
+[151] test-093 clarify  proactive  rep1  success=True end=user_done turns=4
+[152] test-093 clarify  ondemand   rep1  success=True end=user_done turns=4
+[153] test-093 base     proactive  rep2  success=True end=user_done turns=4
+[154] test-093 base     ondemand   rep2  success=True end=user_done turns=4
+[155] test-093 clarify  proactive  rep2  success=True end=user_done turns=4
+[156] test-093 clarify  ondemand   rep2  success=True end=user_done turns=4
+[157] test-094 base     proactive  rep0  success=True end=user_done turns=4
+[158] test-094 base     ondemand   rep0  success=True end=user_done turns=4
+[159] test-094 clarify  proactive  rep0  success=True end=user_done turns=4
+[160] test-094 clarify  ondemand   rep0  success=True end=user_done turns=4
+[161] test-094 base     proactive  rep1  success=True end=user_done turns=4
+[162] test-094 base     ondemand   rep1  success=True end=user_done turns=4
+[163] test-094 clarify  proactive  rep1  success=True end=user_done turns=4
+[164] test-094 clarify  ondemand   rep1  success=True end=user_done turns=4
+[165] test-094 base     proactive  rep2  success=True end=user_done turns=4
+[166] test-094 base     ondemand   rep2  success=True end=user_done turns=4
+[167] test-094 clarify  proactive  rep2  success=True end=user_done turns=4
+[168] test-094 clarify  ondemand   rep2  success=True end=user_done turns=4
+[169] test-095 base     proactive  rep0  success=True end=user_done turns=4
+[170] test-095 base     ondemand   rep0  success=True end=user_done turns=4
+[171] test-095 clarify  proactive  rep0  success=True end=user_done turns=4
+[172] test-095 clarify  ondemand   rep0  success=True end=user_done turns=4
+[173] test-095 base     proactive  rep1  success=True end=user_done turns=4
+[174] test-095 base     ondemand   rep1  success=True end=user_done turns=4
+[175] test-095 clarify  proactive  rep1  success=True end=user_done turns=4
+[176] test-095 clarify  ondemand   rep1  success=True end=user_done turns=4
+[177] test-095 base     proactive  rep2  success=True end=user_done turns=4
+[178] test-095 base     ondemand   rep2  success=True end=user_done turns=4
+[179] test-095 clarify  proactive  rep2  success=True end=user_done turns=4
+[180] test-095 clarify  ondemand   rep2  success=True end=user_done turns=4
+[181] test-096 base     proactive  rep0  success=True end=user_done turns=4
+[182] test-096 base     ondemand   rep0  success=True end=user_done turns=4
+[183] test-096 clarify  proactive  rep0  success=True end=user_done turns=4
+[184] test-096 clarify  ondemand   rep0  success=True end=user_done turns=4
+[185] test-096 base     proactive  rep1  success=True end=user_done turns=4
+[186] test-096 base     ondemand   rep1  success=True end=user_done turns=4
+[187] test-096 clarify  proactive  rep1  success=True end=user_done turns=4
+[188] test-096 clarify  ondemand   rep1  success=True end=user_done turns=4
+[189] test-096 base     proactive  rep2  success=True end=user_done turns=4
+[190] test-096 base     ondemand   rep2  success=True end=user_done turns=4
+[191] test-096 clarify  proactive  rep2  success=True end=user_done turns=4
+[192] test-096 clarify  ondemand   rep2  success=True end=user_done turns=4
+[193] test-097 base     proactive  rep0  success=True end=user_done turns=4
+[194] test-097 base     ondemand   rep0  success=True end=user_done turns=4
+[195] test-097 clarify  proactive  rep0  success=True end=user_done turns=4
+[196] test-097 clarify  ondemand   rep0  success=True end=user_done turns=4
+[197] test-097 base     proactive  rep1  success=True end=user_done turns=4
+[198] test-097 base     ondemand   rep1  success=True end=user_done turns=4
+[199] test-097 clarify  proactive  rep1  success=True end=user_done turns=4
+[200] test-097 clarify  ondemand   rep1  success=True end=user_done turns=4
+[201] test-097 base     proactive  rep2  success=True end=user_done turns=4
+[202] test-097 base     ondemand   rep2  success=True end=user_done turns=4
+[203] test-097 clarify  proactive  rep2  success=True end=user_done turns=4
+[204] test-097 clarify  ondemand   rep2  success=True end=user_done turns=4
+[205] test-098 base     proactive  rep0  success=True end=user_done turns=4
+[206] test-098 base     ondemand   rep0  success=True end=user_done turns=4
+[207] test-098 clarify  proactive  rep0  success=True end=user_done turns=4
+[208] test-098 clarify  ondemand   rep0  success=True end=user_done turns=4
+[209] test-098 base     proactive  rep1  success=True end=user_done turns=4
+[210] test-098 base     ondemand   rep1  success=True end=user_done turns=4
+[211] test-098 clarify  proactive  rep1  success=True end=user_done turns=4
+[212] test-098 clarify  ondemand   rep1  success=True end=user_done turns=4
+[213] test-098 base     proactive  rep2  success=True end=user_done turns=4
+[214] test-098 base     ondemand   rep2  success=True end=user_done turns=4
+[215] test-098 clarify  proactive  rep2  success=True end=user_done turns=4
+[216] test-098 clarify  ondemand   rep2  success=True end=user_done turns=4
+[217] test-099 base     proactive  rep0  success=True end=user_done turns=4
+[218] test-099 base     ondemand   rep0  success=True end=user_done turns=4
+[219] test-099 clarify  proactive  rep0  success=True end=user_done turns=4
+[220] test-099 clarify  ondemand   rep0  success=True end=user_done turns=4
+[221] test-099 base     proactive  rep1  success=True end=user_done turns=4
+[222] test-099 base     ondemand   rep1  success=True end=user_done turns=4
+[223] test-099 clarify  proactive  rep1  success=True end=user_done turns=4
+[224] test-099 clarify  ondemand   rep1  success=True end=user_done turns=4
+[225] test-099 base     proactive  rep2  success=True end=user_done turns=4
+[226] test-099 base     ondemand   rep2  success=True end=user_done turns=4
+[227] test-099 clarify  proactive  rep2  success=True end=user_done turns=4
+[228] test-099 clarify  ondemand   rep2  success=True end=user_done turns=4
+[229] test-100 base     proactive  rep0  success=True end=user_done turns=4
+[230] test-100 base     ondemand   rep0  success=True end=user_done turns=4
+[231] test-100 clarify  proactive  rep0  success=True end=user_done turns=4
+[232] test-100 clarify  ondemand   rep0  success=True end=user_done turns=4
+[233] test-100 base     proactive  rep1  success=True end=user_done turns=4
+[234] test-100 base     ondemand   rep1  success=True end=user_done turns=4
+[235] test-100 clarify  proactive  rep1  success=True end=user_done turns=4
+[236] test-100 clarify  ondemand   rep1  success=True end=user_done turns=4
+[237] test-100 base     proactive  rep2  success=True end=user_done turns=4
+[238] test-100 base     ondemand   rep2  success=True end=user_done turns=4
+[239] test-100 clarify  proactive  rep2  success=True end=user_done turns=4
+[240] test-100 clarify  ondemand   rep2  success=True end=user_done turns=4
+finished: ran 240 episodes
+finished with status 0 at Thu Dec  3 04:59:10 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 04:59:12
+Job ID:        7496257
+User ID:       sli817
+Account:       ece
+Job name:      gptoss-part04
+Resources:     cpu=4,gres/gpu:h100=1,mem=32G,node=1
+Rsrc Used:     cput=00:24:56,vmem=0,walltime=00:06:14,mem=3999856K,energy_used=0
+Partition:     ice-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-013-13-0
+---------------------------------------

@@ -1,0 +1,128 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 00:55:57
+Job ID:    7496248
+User ID:   sli817
+Account:   ece
+Job name:  gptoss-check
+Partition: ice-gpu
+QOS:       coe-ice
+---------------------------------------
+node: atl1-1-03-012-18-0.pace.gatech.edu   port: 26248   date: Thu Dec  3 12:55:59 AM EST 2026
+code commit: e00e69a8fcf4576e052221d57cb1f0600cb55c4b
+vllm: 0.32.0
+model snapshot: 6cee5e81ee83917806bbde320786a8fb61efebee
+model generation_config.json: {  "bos_token_id": 199998,  "do_sample": true,  "eos_token_id": [    200002,    199999,    200012  ],  "pad_token_id": 199999,  "transformers_version": "4.55.0.dev0"}
+NVIDIA H100 80GB HBM3, 81559 MiB
+server ready after about 630 seconds
+sampling settings reported by vLLM:
+96 episodes planned, 0 already done, output: results/pilot-gpt-oss-20b.jsonl
+[1] dev-001 base     proactive  rep0  success=True end=user_done turns=4
+[2] dev-001 base     ondemand   rep0  success=True end=user_done turns=4
+[3] dev-001 clarify  proactive  rep0  success=True end=user_done turns=4
+[4] dev-001 clarify  ondemand   rep0  success=True end=user_done turns=4
+[5] dev-002 base     proactive  rep0  success=True end=user_done turns=4
+[6] dev-002 base     ondemand   rep0  success=True end=user_done turns=4
+[7] dev-002 clarify  proactive  rep0  success=True end=user_done turns=4
+[8] dev-002 clarify  ondemand   rep0  success=True end=user_done turns=4
+[9] dev-003 base     proactive  rep0  success=True end=user_done turns=4
+[10] dev-003 base     ondemand   rep0  success=True end=user_done turns=4
+[11] dev-003 clarify  proactive  rep0  success=True end=user_done turns=4
+[12] dev-003 clarify  ondemand   rep0  success=True end=user_done turns=4
+[13] dev-004 base     proactive  rep0  success=True end=user_done turns=4
+[14] dev-004 base     ondemand   rep0  success=True end=user_done turns=4
+[15] dev-004 clarify  proactive  rep0  success=True end=user_done turns=4
+[16] dev-004 clarify  ondemand   rep0  success=True end=user_done turns=4
+[17] dev-005 base     proactive  rep0  success=True end=user_done turns=4
+[18] dev-005 base     ondemand   rep0  success=True end=user_done turns=4
+[19] dev-005 clarify  proactive  rep0  success=True end=user_done turns=4
+[20] dev-005 clarify  ondemand   rep0  success=True end=user_done turns=4
+[21] dev-006 base     proactive  rep0  success=True end=user_done turns=4
+[22] dev-006 base     ondemand   rep0  success=True end=user_done turns=4
+[23] dev-006 clarify  proactive  rep0  success=True end=user_done turns=4
+[24] dev-006 clarify  ondemand   rep0  success=True end=user_done turns=4
+[25] dev-007 base     proactive  rep0  success=True end=user_done turns=4
+[26] dev-007 base     ondemand   rep0  success=True end=user_done turns=4
+[27] dev-007 clarify  proactive  rep0  success=True end=user_done turns=4
+[28] dev-007 clarify  ondemand   rep0  success=True end=user_done turns=4
+[29] dev-008 base     proactive  rep0  success=True end=user_done turns=4
+[30] dev-008 base     ondemand   rep0  success=True end=user_done turns=4
+[31] dev-008 clarify  proactive  rep0  success=True end=user_done turns=4
+[32] dev-008 clarify  ondemand   rep0  success=True end=user_done turns=4
+[33] dev-009 base     proactive  rep0  success=True end=user_done turns=4
+[34] dev-009 base     ondemand   rep0  success=True end=user_done turns=5
+[35] dev-009 clarify  proactive  rep0  success=True end=user_done turns=4
+[36] dev-009 clarify  ondemand   rep0  success=True end=user_done turns=4
+[37] dev-010 base     proactive  rep0  success=True end=user_done turns=4
+[38] dev-010 base     ondemand   rep0  success=True end=user_done turns=4
+[39] dev-010 clarify  proactive  rep0  success=True end=user_done turns=4
+[40] dev-010 clarify  ondemand   rep0  success=True end=user_done turns=4
+[41] dev-011 base     proactive  rep0  success=True end=user_done turns=4
+[42] dev-011 base     ondemand   rep0  success=True end=user_done turns=4
+[43] dev-011 clarify  proactive  rep0  success=True end=user_done turns=4
+[44] dev-011 clarify  ondemand   rep0  success=True end=user_done turns=4
+[45] dev-012 base     proactive  rep0  success=True end=user_done turns=4
+[46] dev-012 base     ondemand   rep0  success=True end=user_done turns=4
+[47] dev-012 clarify  proactive  rep0  success=True end=user_done turns=4
+[48] dev-012 clarify  ondemand   rep0  success=True end=user_done turns=4
+[49] dev-013 base     proactive  rep0  success=True end=user_done turns=4
+[50] dev-013 base     ondemand   rep0  success=True end=user_done turns=4
+[51] dev-013 clarify  proactive  rep0  success=True end=user_done turns=4
+[52] dev-013 clarify  ondemand   rep0  success=True end=user_done turns=4
+[53] dev-014 base     proactive  rep0  success=True end=user_done turns=4
+[54] dev-014 base     ondemand   rep0  success=True end=user_done turns=4
+[55] dev-014 clarify  proactive  rep0  success=True end=user_done turns=4
+[56] dev-014 clarify  ondemand   rep0  success=True end=user_done turns=4
+[57] dev-015 base     proactive  rep0  success=True end=user_done turns=4
+[58] dev-015 base     ondemand   rep0  success=True end=user_done turns=4
+[59] dev-015 clarify  proactive  rep0  success=True end=user_done turns=4
+[60] dev-015 clarify  ondemand   rep0  success=True end=user_done turns=4
+[61] dev-016 base     proactive  rep0  success=True end=user_done turns=4
+[62] dev-016 base     ondemand   rep0  success=True end=user_done turns=4
+[63] dev-016 clarify  proactive  rep0  success=True end=user_done turns=4
+[64] dev-016 clarify  ondemand   rep0  success=True end=user_done turns=4
+[65] dev-017 base     proactive  rep0  success=True end=user_done turns=4
+[66] dev-017 base     ondemand   rep0  success=True end=user_done turns=5
+[67] dev-017 clarify  proactive  rep0  success=True end=user_done turns=4
+[68] dev-017 clarify  ondemand   rep0  success=True end=user_done turns=4
+[69] dev-018 base     proactive  rep0  success=True end=user_done turns=4
+[70] dev-018 base     ondemand   rep0  success=True end=user_done turns=4
+[71] dev-018 clarify  proactive  rep0  success=True end=user_done turns=4
+[72] dev-018 clarify  ondemand   rep0  success=True end=user_done turns=4
+[73] dev-019 base     proactive  rep0  success=True end=user_done turns=4
+[74] dev-019 base     ondemand   rep0  success=True end=user_done turns=4
+[75] dev-019 clarify  proactive  rep0  success=True end=user_done turns=4
+[76] dev-019 clarify  ondemand   rep0  success=True end=user_done turns=4
+[77] dev-020 base     proactive  rep0  success=True end=user_done turns=4
+[78] dev-020 base     ondemand   rep0  success=True end=user_done turns=4
+[79] dev-020 clarify  proactive  rep0  success=True end=user_done turns=4
+[80] dev-020 clarify  ondemand   rep0  success=True end=user_done turns=4
+[81] dev-021 base     proactive  rep0  success=True end=user_done turns=3
+[82] dev-021 base     ondemand   rep0  success=True end=user_done turns=3
+[83] dev-021 clarify  proactive  rep0  success=True end=user_done turns=3
+[84] dev-021 clarify  ondemand   rep0  success=True end=user_done turns=3
+[85] dev-022 base     proactive  rep0  success=True end=user_done turns=3
+[86] dev-022 base     ondemand   rep0  success=True end=user_done turns=3
+[87] dev-022 clarify  proactive  rep0  success=True end=user_done turns=3
+[88] dev-022 clarify  ondemand   rep0  success=True end=user_done turns=3
+[89] dev-023 base     proactive  rep0  success=True end=user_done turns=3
+[90] dev-023 base     ondemand   rep0  success=True end=user_done turns=3
+[91] dev-023 clarify  proactive  rep0  success=True end=user_done turns=3
+[92] dev-023 clarify  ondemand   rep0  success=True end=user_done turns=3
+[93] dev-024 base     proactive  rep0  success=True end=user_done turns=3
+[94] dev-024 base     ondemand   rep0  success=True end=user_done turns=3
+[95] dev-024 clarify  proactive  rep0  success=True end=user_done turns=3
+[96] dev-024 clarify  ondemand   rep0  success=True end=user_done turns=3
+finished: ran 96 episodes
+finished with status 0 at Thu Dec  3 01:11:36 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 01:11:37
+Job ID:        7496248
+User ID:       sli817
+Account:       ece
+Job name:      gptoss-check
+Resources:     cpu=4,gres/gpu:h100=1,mem=32G,node=1
+Rsrc Used:     cput=01:02:44,vmem=0,walltime=00:15:41,mem=9743440K,energy_used=0
+Partition:     ice-gpu
+QOS:           coe-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------
