@@ -75,6 +75,11 @@ def make_model(base_url, model, seed, stats, timeout=300):
         stats["prompt_tokens"] = stats.get("prompt_tokens", 0) + usage.get("prompt_tokens", 0)
         stats["completion_tokens"] = stats.get("completion_tokens", 0) + usage.get("completion_tokens", 0)
 
+        # Count replies cut off by max_tokens. Only recorded; the reply is used as it is.
+        # gpt-oss reasons before it answers, and its reasoning also uses up max_tokens.
+        if data["choices"][0].get("finish_reason") == "length":
+            stats["truncated"] = stats.get("truncated", 0) + 1
+
         # Keep only the standard fields, so the message can be sent back as history.
         raw = data["choices"][0]["message"]
         message = {"role": "assistant", "content": raw.get("content")}

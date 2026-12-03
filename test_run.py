@@ -44,7 +44,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b"server exploded")
             return
-        reply = json.dumps({"choices": [{"message": fake_model(body["messages"])}],
+        if body["model"] == "truncating":  # every reply cut off by max_tokens, no answer
+            choice = {"message": {"role": "assistant", "content": None}, "finish_reason": "length"}
+        else:
+            choice = {"message": fake_model(body["messages"])}
+        reply = json.dumps({"choices": [choice],
                             "usage": {"prompt_tokens": 10, "completion_tokens": 2}}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -92,6 +96,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert run.main(common + ["--model", "broken"]) == 1
     rows = [json.loads(line) for line in open(out)]
     assert len(rows) == 11 and all("HTTP 500" in r["error"] for r in rows[8:])
+
+    # Replies cut off by max_tokens are counted, and complete replies are not.
+    assert all("truncated" not in r["stats"] for r in rows[:8])
+    assert run.main(common + ["--model", "truncating"]) == 0
+    rows = [json.loads(line) for line in open(out)][11:]
+    assert len(rows) == 8 and all(r["stats"]["truncated"] == r["stats"]["model_calls"] > 0 for r in rows)
 
 server.shutdown()
 print("all runner checks passed")
