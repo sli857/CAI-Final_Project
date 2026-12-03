@@ -22,6 +22,8 @@
 #   HF_HOME=~/scratch/hf_cache python -c "from huggingface_hub import snapshot_download; \
 #     print(snapshot_download('openai/gpt-oss-20b', ignore_patterns=['original/*', 'metal/*']))"
 #
+# TO SUBMIT EVERYTHING AT ONCE (check run, then the test set in 6 parts): pace/submit_gptoss_all.sh
+#
 # STEP 1, check run on the development set (the default): 24 tasks x 4 conditions x 1 rep
 # = 96 episodes. Submit from the repository folder on PACE:   sbatch pace/run_gptoss.sbatch
 # Worst case this uses 1.5 GPU-hours (the time limit above).
