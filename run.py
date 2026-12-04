@@ -1,8 +1,12 @@
-"""Run episodes: every task x 2 agent strategies x 2 user rules x repetitions.
+"""Run episodes: every task x agent strategies x 2 user rules x repetitions.
 
 Example:
   python run.py --base-url http://127.0.0.1:8000 --model meta-llama/Llama-3.1-8B-Instruct \
       --tasks tasks.jsonl --reps 5 --out results/min.jsonl
+
+--agents picks the strategies (default: base,clarify, the main experiment). The ablation
+runs only the "review" strategy, with the same tasks and seeds, into its own file:
+  python run.py ... --agents review --tasks tasks_test.jsonl --reps 3 --out results/ablation-review-llama3.1-8b.jsonl
 
 One JSON line is appended to --out as soon as an episode ends. Running the same
 command again skips episodes that are already in the file, so an interrupted
@@ -19,7 +23,7 @@ from agent import PROMPTS, make_model
 from episode import run_episode
 from sandbox import load_tasks
 
-AGENTS = ("base", "clarify")
+AGENTS = ("base", "clarify")  # the main experiment; see --agents
 USER_RULES = ("proactive", "ondemand")
 MAX_ERRORS_IN_A_ROW = 3  # stop early if the model server looks broken
 
@@ -44,7 +48,13 @@ def main(argv=None):
     parser.add_argument("--reps", type=int, default=5)
     parser.add_argument("--max-turns", type=int, default=20)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--agents", default=",".join(AGENTS),
+                        help=f"comma-separated strategies to run, from: {', '.join(PROMPTS)}")
     args = parser.parse_args(argv)
+    agents = tuple(a.strip() for a in args.agents.split(",") if a.strip())
+    unknown = [a for a in agents if a not in PROMPTS]
+    if not agents or unknown:
+        parser.error(f"unknown or empty --agents {unknown or args.agents!r}; choose from {', '.join(PROMPTS)}")
 
     tasks = load_tasks(args.tasks)
     done = set()
@@ -55,14 +65,15 @@ def main(argv=None):
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
     commit = git_commit()
-    total = len(tasks) * len(AGENTS) * len(USER_RULES) * args.reps
+    total = len(tasks) * len(agents) * len(USER_RULES) * args.reps
+    print(f"agents: {', '.join(agents)}")
     print(f"{total} episodes planned, {len(done)} already done, output: {args.out}")
     ran = errors_in_a_row = 0
 
     # Conditions are interleaved inside each task, so a partial run stays balanced.
     for task in tasks:
         for rep in range(args.reps):
-            for agent in AGENTS:
+            for agent in agents:
                 for user_rule in USER_RULES:
                     row = {"task_id": task["task_id"], "model": args.model, "agent": agent,
                            "user_rule": user_rule, "rep": rep, "seed": rep}

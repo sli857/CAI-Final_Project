@@ -23,7 +23,18 @@ CLARIFY_PROMPT = BASE_PROMPT + (
     "distinguishes the candidates, and act only after the user has identified the "
     "appointment."
 )
-PROMPTS = {"base": BASE_PROMPT, "clarify": CLARIFY_PROMPT}
+# Ablation (proposal: "replace the target-specific instruction with a general instruction
+# to review the request before acting"). Same position, same opening clause, and about the
+# same length as the clarify paragraph (55 vs 54 words), but it says nothing about several
+# appointments matching or about asking the user. Wording suggested by Claude (Anthropic)
+# and chosen by the team; disclosed in the paper's Acknowledgements.
+REVIEW_PROMPT = BASE_PROMPT + (
+    "\n\nBefore you cancel or reschedule an appointment, read the user's request again "
+    "carefully and make sure you understand what they want. Check the details you plan "
+    "to use, such as the appointment ID, day, and time, against the information you "
+    "have, and act only when you are confident that the action matches the user's request."
+)
+PROMPTS = {"base": BASE_PROMPT, "clarify": CLARIFY_PROMPT, "review": REVIEW_PROMPT}
 
 TOOLS = [
     {"type": "function", "function": {

@@ -18,6 +18,10 @@
 # TASKS and REPS can be set the same way, e.g. the pilot on the development set:
 #   sbatch --export=ALL,TASKS=tasks_dev.jsonl,REPS=3,OUT=results/pilot-llama3.1-8b.jsonl pace/run_min.sbatch
 # For a long run, raise the time limit on the command line too: sbatch --time=03:00:00 ...
+# AGENTS picks the strategies (default base,clarify). THE ABLATION (review agent only,
+# test set, same seeds as the main run; 720 episodes, about 40 minutes):
+#   sbatch --time=01:30:00 --export=ALL,TASKS=tasks_test.jsonl,REPS=3,AGENTS=review,OUT=results/ablation-review-llama3.1-8b.jsonl pace/run_min.sbatch
+# (Inside --export a comma separates variables, so AGENTS can hold one name only there.)
 
 set -u
 MODEL="meta-llama/Llama-3.1-8B-Instruct"
@@ -25,6 +29,7 @@ MODEL_CACHE="models--meta-llama--Llama-3.1-8B-Instruct"
 OUT="${OUT:-results/min-llama3.1-8b.jsonl}"
 REPS="${REPS:-5}"
 TASKS="${TASKS:-tasks.jsonl}"
+AGENTS="${AGENTS:-base,clarify}"
 ENV_DIR="$HOME/scratch/vllm-env"
 TEMPLATE="$HOME/scratch/vllm-templates/tool_chat_template_llama3.1_json.jinja"
 PORT=$((20000 + SLURM_JOB_ID % 10000))
@@ -78,7 +83,7 @@ echo "sampling settings reported by vLLM:"
 grep -i -E "sampling param|generation config" "$VLLM_LOG" | head -n 5
 
 python run.py --base-url "http://127.0.0.1:$PORT" --model "$MODEL" \
-    --tasks "$TASKS" --reps "$REPS" --out "$OUT"
+    --tasks "$TASKS" --reps "$REPS" --agents "$AGENTS" --out "$OUT"
 STATUS=$?
 echo "finished with status $STATUS at $(date)"
 exit $STATUS

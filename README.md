@@ -86,6 +86,19 @@ sbatch --export=ALL,TASKS=tasks_dev.jsonl,REPS=3,OUT=results/pilot-llama3.1-8b.j
 
 The main run (1,440 episodes per model) needs a longer limit, e.g. `sbatch --time=03:00:00 --export=ALL,TASKS=tasks_test.jsonl,REPS=3,OUT=... pace/run_min.sbatch`.
 
+## Ablation: a general review instruction
+
+The proposal's ablation replaces the target-specific clarify paragraph with a general
+instruction to review the request before acting (`review` in `agent.py`): same base prompt,
+same opening clause, about the same length, and no mention of several matching
+appointments or of asking the user. It runs on the test set with the same seeds as the
+main run, so its episodes pair with the main run's `base` and `clarify` episodes
+(120 tasks x 2 user rules x 3 repetitions = 720 episodes):
+
+```bash
+sbatch --time=01:30:00 --export=ALL,TASKS=tasks_test.jsonl,REPS=3,AGENTS=review,OUT=results/ablation-review-llama3.1-8b.jsonl pace/run_min.sbatch
+```
+
 ## Detector audit
 
 The on-demand user answers only when `is_target_question` says the agent asked
