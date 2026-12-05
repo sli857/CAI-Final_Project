@@ -110,6 +110,29 @@ python3 audit_detector.py export results/min-llama3.1-8b.jsonl audit/min-llama3.
 python3 audit_detector.py score audit/min-llama3.1-8b.csv
 ```
 
+## Reproducing the paper's tables and figures
+
+Every number, table and figure in the paper comes from the committed result files through
+one script (about 15 seconds; the figure needs `pip install -r requirements-analysis.txt`):
+
+```bash
+python3 analyze.py                  # everything below
+python3 analyze.py --only table1    # one output at a time
+```
+
+| Paper | Command | Output |
+|---|---|---|
+| Table 1, main results (both models) | `python3 analyze.py --only table1` | `paper/tables/table1_main.tex` |
+| Table 2, ablation | `python3 analyze.py --only table2` | `paper/tables/table2_ablation.tex` |
+| Table 3, success by task type | `python3 analyze.py --only table4` | `paper/tables/table4_disagg.tex` |
+| Table 4, process metrics | `python3 analyze.py --only table3` | `paper/tables/table3_process.tex` |
+| Figure 1, process metrics with CIs | `python3 analyze.py --only figure1` | `paper/figures/figure1_process.pdf` |
+| Every number quoted in the text | `python3 analyze.py --only numbers` | `paper/numbers.md`, `paper/numbers.json` |
+| Compute used | `python3 analyze.py --only compute` | `paper/compute.md` |
+
+(The table numbers in the paper may differ from the file names; the file names stay fixed.)
+CIs are paired bootstrap intervals over tasks with a fixed seed, so reruns give the same values.
+
 ## AI use
 
 The code in this repository was drafted with Claude Code (Anthropic). Team

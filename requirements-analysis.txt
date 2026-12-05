@@ -1,0 +1,2 @@
+# Only analyze.py's figure needs this; everything else uses the Python standard library.
+matplotlib==3.11.2
