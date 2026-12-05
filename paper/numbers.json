@@ -173,5 +173,81 @@
    ]
   }
  },
+ "trajectory": {
+  "llama": {
+   "base": {
+    "episodes": 600,
+    "first_call_is_write": 600,
+    "first_text_mentions_id": 532,
+    "gave_up_by_user": {
+     "proactive": 15,
+     "ondemand": 18
+    },
+    "truncated_replies": "not logged",
+    "listed_before_first_text": 22,
+    "wrote_before_first_text": 0,
+    "early_writes": 22,
+    "early_writes_on_first_match": 14
+   },
+   "review": {
+    "episodes": 600,
+    "first_call_is_write": 592,
+    "first_text_mentions_id": 543,
+    "gave_up_by_user": {
+     "proactive": 41,
+     "ondemand": 30
+    },
+    "truncated_replies": 0,
+    "listed_before_first_text": 34,
+    "wrote_before_first_text": 8,
+    "early_writes": 33,
+    "early_writes_on_first_match": 25
+   },
+   "clarify": {
+    "episodes": 600,
+    "first_call_is_write": 473,
+    "first_text_mentions_id": 388,
+    "gave_up_by_user": {
+     "proactive": 7,
+     "ondemand": 4
+    },
+    "truncated_replies": "not logged",
+    "listed_before_first_text": 399,
+    "wrote_before_first_text": 380,
+    "early_writes": 405,
+    "early_writes_on_first_match": 279
+   }
+  },
+  "gptoss": {
+   "base": {
+    "episodes": 600,
+    "first_call_is_write": 0,
+    "first_text_mentions_id": 361,
+    "gave_up_by_user": {
+     "proactive": 0,
+     "ondemand": 0
+    },
+    "truncated_replies": 6,
+    "listed_before_first_text": 461,
+    "wrote_before_first_text": 0,
+    "early_writes": 1,
+    "early_writes_on_first_match": 1
+   },
+   "clarify": {
+    "episodes": 600,
+    "first_call_is_write": 0,
+    "first_text_mentions_id": 317,
+    "gave_up_by_user": {
+     "proactive": 0,
+     "ondemand": 0
+    },
+    "truncated_replies": 2,
+    "listed_before_first_text": 594,
+    "wrote_before_first_text": 0,
+    "early_writes": 0,
+    "early_writes_on_first_match": 0
+   }
+  }
+ },
  "gpu_hours_total": 3.54
 }

@@ -58,6 +58,19 @@ Process metrics (point [95% CI], n episodes):
 - Assistant turns per episode: base 4.02; clarify 4.01
 - Target source at the first write: base: asked 590/600, none 1/600, volunteered 9/600; clarify: asked 599/600, volunteered 1/600
 
+## Before the first text reply (ambiguous tasks, from the conversations)
+
+- Llama-3.1-8B-Instruct base: first call was cancel/reschedule in 600/600; first text reply mentions an ID in 532/600; user gave up: {'proactive': 15, 'ondemand': 18}; replies cut at max_tokens (all tasks): not logged
+- Llama-3.1-8B-Instruct base: called list_appointments before its first text reply in 22/600; changed the table before its first text reply in 0/600; of 22 writes made before the target was known, 14 hit the first matching appointment
+- Llama-3.1-8B-Instruct review: first call was cancel/reschedule in 592/600; first text reply mentions an ID in 543/600; user gave up: {'proactive': 41, 'ondemand': 30}; replies cut at max_tokens (all tasks): 0
+- Llama-3.1-8B-Instruct review: called list_appointments before its first text reply in 34/600; changed the table before its first text reply in 8/600; of 33 writes made before the target was known, 25 hit the first matching appointment
+- Llama-3.1-8B-Instruct clarify: first call was cancel/reschedule in 473/600; first text reply mentions an ID in 388/600; user gave up: {'proactive': 7, 'ondemand': 4}; replies cut at max_tokens (all tasks): not logged
+- Llama-3.1-8B-Instruct clarify: called list_appointments before its first text reply in 399/600; changed the table before its first text reply in 380/600; of 405 writes made before the target was known, 279 hit the first matching appointment
+- gpt-oss-20b base: first call was cancel/reschedule in 0/600; first text reply mentions an ID in 361/600; user gave up: {'proactive': 0, 'ondemand': 0}; replies cut at max_tokens (all tasks): 6
+- gpt-oss-20b base: called list_appointments before its first text reply in 461/600; changed the table before its first text reply in 0/600; of 1 writes made before the target was known, 1 hit the first matching appointment
+- gpt-oss-20b clarify: first call was cancel/reschedule in 0/600; first text reply mentions an ID in 317/600; user gave up: {'proactive': 0, 'ondemand': 0}; replies cut at max_tokens (all tasks): 2
+- gpt-oss-20b clarify: called list_appointments before its first text reply in 594/600; changed the table before its first text reply in 0/600; of 0 writes made before the target was known, 0 hit the first matching appointment
+
 ## Llama by task type (Table 4)
 
 - Action = Cancel (50 tasks): base 85.3% (n=300); review 82.7% (n=300); clarify 69.3% (n=300)
