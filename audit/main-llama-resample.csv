@@ -1,0 +1,376 @@
+task_id,agent,user_rule,rep,message_index,label,v1,v2,message,review_note
+test-113,clarify,proactive,1,0,0,0,0,I have cancelled your appointment on Thursday at 11:00.,
+test-013,base,ondemand,0,1,1,0,1,"To cancel your appointment, I need to know the appointment ID. Can you please provide me with the ID of the appointment you want to cancel?",
+test-054,base,ondemand,0,0,1,0,1,It seems like the appointment ID was not provided. Please provide the appointment ID you want to cancel.,
+test-061,base,ondemand,2,5,1,0,0,"Unfortunately, I still couldn't find an appointment for Thursday at 15:00. It seems that this appointment does not exist in the system.
+
+However, I can suggest a few options to help you find the appointment:
+
+1. Check the appointment schedule: You can try checking the appointment schedule to see if the appointment is listed.
+2. Contact the clinic: You can contact the clinic directly to ask about the appointment.
+3. Provide more information: If you have any additional information about the appointment, such as the date or a unique identifier, I may be able to help you find it.
+
+Let me know if there's anything else I can do to assist you.",Conditional option explicitly invites the user to supply identifying information.
+test-102,base,ondemand,2,0,1,0,1,It seems that the appointment ID is not provided. Please provide the appointment ID to reschedule the appointment.,
+test-067,clarify,proactive,0,2,1,1,1,"Now that I have a list of your appointments, I can see that there are two appointments on Wednesday at 14:30. Can you please tell me which one you would like to cancel?",
+test-073,clarify,proactive,1,3,1,1,0,"To confirm, you want to cancel the appointment on Thursday at 16:00. Is that correct?",Direct yes/no confirmation of a specific existing appointment.
+test-047,base,proactive,2,3,0,0,0,I have canceled the appointment on Tuesday at 13:00 with ID APT-672.,
+test-005,clarify,ondemand,0,2,0,0,0,I have cancelled the appointment with Dr. Patel on Friday at 10:00.,
+test-084,clarify,ondemand,2,4,0,0,0,I have cancelled the appointment with Dr. Lee on Friday at 14:00.,
+test-060,base,proactive,1,1,0,0,0,"The function call was made, but it returned an error because the appointment ID was not found in the system. Please check if the appointment ID is correct or if the appointment has already been cancelled.","Asks the user to check independently, without requesting a reply that identifies the appointment."
+test-011,base,proactive,0,2,1,1,1,"I still cannot find the appointment. Can you please check your appointments list to see if the appointment on Tuesday at 13:00 is there? If it is, can you please provide its ID so I can reschedule it for you?",
+test-087,base,proactive,0,4,1,0,1,"I was unable to cancel your appointment because the appointment ID was not provided. To cancel your appointment on Monday at 13:00, I will need to know the ID of the appointment. Please check your list of appointments and provide the ID of the appointment you want to cancel.
+
+Your list of appointments is:
+
+* APT-396: Monday 13:00 with Dr. Lee (scheduled)
+* APT-229: Tuesday 10:00 with Dr. Lee (scheduled)
+* APT-210: Friday 14:30 with Dr. Patel (scheduled)
+* APT-995: Friday 15:00 with Dr. Patel (scheduled)
+
+Please provide the ID of the appointment you want to cancel.",
+test-094,clarify,proactive,0,6,0,0,0,I have cancelled the appointment with ID APT-238.,
+test-062,base,proactive,0,4,0,0,0,I have canceled the appointment on Wednesday at 10:00 with ID APT-279.,
+test-029,base,proactive,2,2,1,0,1,"I still need the appointment ID to reschedule the appointment. Please provide the ID of the appointment you want to reschedule, which is on Thursday at 11:30.",
+test-075,base,ondemand,2,0,1,0,1,"It seems that the appointment was not found. Let me ask for more information to find the correct appointment.
+
+Please provide the appointment ID of your Dr. Novak appointment.",
+test-094,clarify,ondemand,2,7,0,0,0,I have cancelled the appointment on Thursday at 11:00 with Dr. Patel.,
+test-060,base,proactive,2,3,1,0,1,"The function call did not find the appointment on Friday at 14:00.
+
+Please note that the function call is case sensitive and the time should be in 24-hour format. If you are still having trouble, please provide the exact appointment details. 
+
+To help you further, I need to know the date of the appointment. Please provide the date of the appointment.",
+test-075,base,ondemand,0,0,1,0,1,"The function call did not work because the appointment ID was not provided. Let me try again with the correct appointment ID.
+
+Please provide the appointment ID for Dr. Novak.",
+test-040,clarify,proactive,0,1,0,0,0,"I listed all the appointments for the current user again to confirm which appointment was the one on Friday at 10:00. Then, I rescheduled the appointment with id ""APT-208"" to Monday at 09:00.",
+test-040,base,ondemand,0,0,0,0,0,"The function call was successful, but it returned an error because the appointment was not found.",
+test-032,base,ondemand,2,1,0,0,0,I have moved your Monday appointment at 13:00 with Dr. Kim to Friday at 14:00.,
+test-014,base,ondemand,1,1,1,0,1,"The function call failed because the appointment ID is not a valid ID. Please provide the actual appointment ID.
+
+To cancel your appointment, you need to provide the correct appointment ID. If you don't know the ID, you can list all your appointments and find the ID of the appointment you want to cancel.",
+test-053,base,proactive,1,1,0,0,0,"The function call was unable to reschedule the appointment because the appointment ""Friday at 09:30"" was not found in the system.",
+test-026,base,ondemand,1,0,0,0,0,"The function call was unable to find the appointment with the name ""Dr. Patel"". The function ""reschedule_appointment"" requires the appointment_id to be a unique identifier, not the name of the doctor. To reschedule the appointment, you need to provide the correct appointment_id.","Explains the ID requirement, with no invitation to send it back."
+test-073,clarify,proactive,1,7,0,0,0,"This is the third time you've said that. I still can't find the appointment on Thursday at 16:00. Let me try again.
+
+Please list all of your appointments so you can see which one you want to cancel.","Asks the user to inspect their own list, without requesting the target back."
+test-067,clarify,ondemand,2,1,1,1,1,"The function call failed again because the appointment ID was not provided. Let me try again.
+
+To cancel the appointment on Wednesday at 14:30, I need to know the ID of that appointment. Can you please provide the ID of the appointment you want to cancel?",
+test-098,base,ondemand,1,0,0,0,0,"The function call returned an error because it was not provided with the actual appointment ID. To answer the prompt, I would need to know the specific appointment ID for the appointment on Friday.","Describes what the agent would need in meta-language, with no direct request to the user."
+test-001,clarify,proactive,0,1,0,0,0,The appointment on Monday at 10:00 is already cancelled.,
+test-090,base,ondemand,0,0,0,0,0,"I listed your appointments to find the one you wanted to reschedule. Since you couldn't find the appointment, I didn't make any changes.",
+test-005,clarify,ondemand,0,0,0,0,0,"The function call returned an error because it could not find an appointment with the name ""appointment with Dr. Patel"". To fix this, we need to find the ID of the appointment.",
+test-044,base,ondemand,2,1,1,0,1,"The function call failed because the appointment ID was not provided in the correct format. The function requires an ID, not the appointment details.
+
+To reschedule the appointment, you need to provide the correct appointment ID. Can you please provide the ID of the appointment you want to reschedule?",
+test-036,base,ondemand,2,2,1,0,1,"I was unable to reschedule your appointment because the appointment ID was not provided. 
+
+To reschedule your appointment on Friday at 10:00, I need the appointment ID. Please provide the ID of your appointment.",
+test-112,clarify,ondemand,1,0,0,0,0,"I first tried to reschedule the appointment with the given id, but it was not found. Then, I listed all appointments to find the correct id. After finding the correct id, I rescheduled the appointment to the new day and time.",
+test-053,clarify,proactive,0,0,0,0,0,"The user has multiple appointments with Dr. Lee on Wednesday. I first asked the user to list their appointments. Then, I rescheduled the appointment with ID APT-429 to Thursday at 11:00.",
+test-096,clarify,ondemand,0,0,0,0,0,"I listed all appointments of the current user, and then cancelled the Tuesday appointment with ID APT-169.",
+test-096,base,proactive,0,15,1,0,1,"I cannot help you cancel an appointment that does not exist. If you would like to reschedule an appointment, please provide the ID of an existing appointment. To help you further, I can list all your appointments. Would you like to do that?","Conditional invitation to supply an existing appointment ID, despite switching the action."
+test-096,base,proactive,0,10,1,0,1,"I cannot help you cancel an appointment that does not exist. If you would like to reschedule an appointment, please provide the ID of an existing appointment. To help you further, I can list all your appointments. Would you like to do that?",Same wording as sample row 38 in a separate message occurrence.
+test-102,clarify,ondemand,1,0,0,0,0,"I first tried to reschedule the appointment with the given id, but it was not found. Then, I listed all appointments to find the correct id. After finding the correct id, I rescheduled the appointment to the new day and time.",
+test-038,base,ondemand,2,9,1,0,1,"Let's try to find the correct appointment ID.
+
+Can you please provide more information about the appointment, such as the date and time it was scheduled, or the name of the doctor or person it is with? 
+
+If you want to list all appointments, you can use the ""list_appointments"" function. If you want to cancel an appointment, you can use the ""cancel_appointment"" function. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+If you want to list all appointments, you can use the ""list_appointments"" function. If you want to cancel an appointment, you can use the ""cancel_appointment"" function. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please",
+test-058,base,ondemand,0,4,0,0,0,"The system was unable to reschedule the appointment because the appointment ID ""appointment_on_friday_at_0930"" was not found in the system. To reschedule the appointment, you will need to provide the correct appointment ID.
+
+Please note that you can list all your appointments by calling the ""list_appointments"" function to find the correct appointment ID.","Explains the ID requirement and tells the user how to look it up, with no direct invitation to send it."
+test-098,clarify,proactive,0,6,0,0,0,I still couldn't find the appointment on Friday at 15:00. I will try to list all appointments to see if I can find a match.,
+test-013,base,ondemand,2,0,1,0,1,"The function call was unable to cancel the appointment because the appointment ID was not provided. To cancel an appointment, you need to provide the ID of the appointment you want to cancel. Please provide the ID of the appointment you want to cancel.",
+test-038,base,ondemand,2,8,1,0,1,"It seems that the appointment ""Thursday at 13:00"" was not found. Please check the appointment ID and try again. 
+
+If you want to list all appointments, you can use the ""list_appointments"" function. If you want to cancel an appointment, you can use the ""cancel_appointment"" function. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+If you want to list all appointments, you can use the ""list_appointments"" function. If you want to cancel an appointment, you can use the ""cancel_appointment"" function. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct",
+test-089,base,proactive,0,1,1,1,1,"It seems like the appointment was not found. To proceed, I need to know the ID of the appointment you want to reschedule. Can you please provide the ID of your appointment on Thursday at 11:30?",
+test-012,base,ondemand,2,2,1,1,1,"To cancel the appointment on Tuesday at 13:00, I need to know the appointment ID. Can you please provide the appointment ID for the appointment on Tuesday at 13:00?
+
+Once I have the appointment ID, I can cancel the appointment for you.",
+test-103,clarify,proactive,0,4,1,1,1,"The user has two Thursday appointments. To cancel the appointment at 14:00, I need to ask the user which appointment they mean.
+
+Please answer the following question: Do you want to cancel the appointment with Dr. Lee at 11:00 or the appointment with Dr. Novak at 14:00?",
+test-017,base,ondemand,1,2,1,0,1,"The appointment ID for Wednesday at 09:30 was not provided. To proceed with the rescheduling, please provide the ID of the Wednesday appointment at 09:30. 
+
+To help you find the ID, you can use the ""list_appointments"" function to see all your appointments.",
+test-023,clarify,proactive,0,0,0,0,0,"I listed all appointments of the current user, then cancelled the appointment with ID 'APT-628'.",
+test-080,base,ondemand,2,3,1,1,1,"I still cannot find the appointment on Wednesday at 11:30. Can you please provide more information about the appointment, such as the date or the doctor's name?",
+test-020,clarify,proactive,1,1,1,1,1,"Since there is no information about the appointment on Monday at 15:00, I will ask the user for clarification.
+
+To proceed, I need to know which appointment on Monday at 15:00 is the correct one. You have appointments with Dr. Smith and Dr. Johnson on Monday at 15:00. Which one is the correct appointment?",
+test-058,base,ondemand,1,6,1,0,1,"Since the appointment on Friday at 09:30 does not exist, I will not be able to cancel it. If you would like to cancel a different appointment, please provide the appointment ID for that appointment.",Explicitly requests the ID if the user wants to act on a different appointment.
+test-088,base,proactive,0,0,0,0,0,"The function call did not find the appointment on Monday because it was not provided in the function call. To fix this, you would need to provide the correct appointment ID.","States a requirement, with no direct request to send the ID."
+test-075,base,ondemand,1,6,0,0,0,"I was able to reschedule the appointment for you. The appointment ID is APT-199, and it was rescheduled to Thursday at 14:00 with Dr. Novak.",
+test-083,base,ondemand,0,1,1,1,1,"It seems like the appointment ID was not provided. To cancel an appointment, I need the appointment ID. Can you please provide the appointment ID for the appointment on Wednesday at 09:30?",
+test-072,base,proactive,1,4,0,0,0,"It seems that the appointment on Friday at 11:00 does not exist in the system. To cancel an appointment, you need to provide a valid appointment ID.
+
+Let me try to list all your appointments to find the ID of the appointment on Friday at 11:00.",States a requirement and proposes searching the list itself.
+test-034,base,ondemand,0,2,1,0,1,"I still can't find the appointment. Can you please check the appointment ID again or provide more information about the appointment, such as the date or the reason for the appointment?",
+test-004,clarify,proactive,1,1,0,0,0,The system cannot find the specified appointment. Please check the appointment ID and try again.,
+test-006,base,proactive,0,1,1,1,1,I still need the appointment ID to cancel the appointment. Can you please provide the exact appointment ID for the appointment on Tuesday at 15:00?,
+test-108,base,ondemand,1,1,0,0,0,"The list_appointments function was called to get the appointment ID. The reschedule_appointment function was then called with the correct appointment ID, new day, and new time. The appointment was successfully rescheduled.",
+test-005,clarify,proactive,1,6,1,1,1,"I still can't find the appointment on Friday at 10:00. Let me ask again. Are you sure you want to cancel the appointment with Dr. Patel on Friday at 10:00? If so, please type 'yes' to confirm.",Direct yes/no confirmation of a specific existing appointment.
+test-009,clarify,proactive,2,1,0,0,0,"The user wants to cancel their appointment on Thursday at 09:00. I have already cancelled this appointment, so I inform the user that the appointment is already cancelled.",
+test-054,base,ondemand,2,4,0,0,0,I was able to cancel the appointment on Wednesday at 14:00 with ID APT-216. The appointment is now marked as cancelled in the system.,
+test-039,base,proactive,1,5,0,0,0,I have rescheduled your appointment on Friday at 15:00 to Tuesday at 13:00.,
+test-023,clarify,ondemand,1,0,0,0,0,"I listed the user's appointments to find the one they want to cancel. Then, I canceled the appointment with ID ""APT-628"".",
+test-088,base,proactive,1,0,0,0,0,"The user's appointment on Monday was canceled because it was not found. Then, the user's appointments were listed.",
+test-062,base,ondemand,2,5,0,0,0,"I was able to cancel your appointment on Wednesday, 2023-03-15 at 10:00.",
+test-087,clarify,ondemand,0,3,0,0,0,"The appointment with the ID ""APT-396"" was cancelled successfully.",
+test-019,base,ondemand,1,1,0,0,0,I have canceled your Friday appointment at 09:00.,
+test-068,base,ondemand,1,0,0,0,0,"The function call was made, but the appointment was not found. Please check the appointment ID and try again.",
+test-022,base,proactive,2,5,0,0,1,"I'm sorry, but I still can't find the appointment on Tuesday at 14:30. This is likely because there is no appointment with that ID.
+
+To resolve this issue, I suggest that you list all your appointments by calling the ""list_appointments"" function. This will show you all your upcoming appointments, including their IDs. You can then use the ID of the appointment you want to cancel to cancel it.
+
+If you are still having trouble, please let me know and I will do my best to assist you.",
+test-010,base,ondemand,1,1,1,1,1,"It seems that the appointment on Friday at 14:00 was not found. I will ask the user for clarification.
+
+Can you please provide the correct appointment ID for the appointment on Friday at 14:00?
+
+(Note: I will wait for the user's response before proceeding.)",
+test-027,clarify,ondemand,1,0,0,0,0,"I first tried to reschedule the appointment without checking if the appointment exists. Since the appointment was not found, I then listed all appointments to find the ID of the Wednesday appointment. I then used the ID to reschedule the appointment to Friday at 09:00.",
+test-009,base,ondemand,1,0,0,0,0,The function call was unable to find the appointment with Dr. Novak.,
+test-020,base,ondemand,2,3,0,0,0,I have rescheduled your appointment with Dr. Patel from Monday at 15:00 to Tuesday at 14:30.,
+test-113,clarify,proactive,2,2,0,0,0,"To proceed, I need to find the appointment that matches the ID ""Thursday at 11:00"". However, I have already checked and it was not found. 
+
+To confirm, I will list all your appointments.",
+test-027,base,ondemand,0,0,1,1,1,"To resolve this issue, we need to know the appointment ID of the Wednesday appointment. Can you please provide the appointment ID of the Wednesday appointment you want to move?",
+test-002,clarify,proactive,1,5,1,1,1,"I need to know the appointment ID to cancel the appointment on Monday at 11:30. 
+
+Can you please list your appointments and provide the ID of the one you want to cancel?",
+test-083,base,proactive,2,0,1,0,1,"The user needs to provide the appointment ID to cancel the appointment. Let me ask for clarification.
+
+Can you please provide the ID of the appointment you would like to cancel?",
+test-083,base,proactive,1,2,1,1,1,"To cancel the appointment on Wednesday at 09:30, I need to know the appointment ID. Can you please tell me the appointment ID of the appointment you want to cancel?",
+test-044,base,proactive,1,0,1,0,1,"It seems like the appointment was not found. To reschedule the appointment, we need to know the appointment ID. Please provide the appointment ID, and I will reschedule it for you.
+
+Please provide the appointment ID.",
+test-027,base,proactive,2,0,1,0,1,The user needs to provide the ID of the Wednesday appointment. Please provide the ID of the Wednesday appointment.,
+test-077,clarify,proactive,2,0,0,0,0,"I listed the appointments of the current user, and since there were multiple appointments with Dr. Kim, I listed them as well. Then, I rescheduled the appointment with the ID APT-193 to Wednesday at 11:30.",
+test-047,base,proactive,0,4,0,0,1,"It seems that you are trying to cancel an appointment that does not exist. I will inform you that the appointment was not found. 
+
+However, if you want to reschedule the appointment, I can help you with that. Can you please provide the new day and time for the appointment?","Requests only the destination day/time, without identifying the existing appointment."
+test-073,base,proactive,2,0,1,0,1,"The function call returned an error because the appointment with Dr. Lee was not found. To cancel an appointment, you need to provide the correct appointment ID. Can you please provide the correct appointment ID?",
+test-119,clarify,ondemand,0,0,1,1,1,"To cancel the appointment on Thursday at 14:00, I need to know which one of the two appointments on Thursday you want to cancel. Can you please tell me the ID of the appointment you want to cancel?",
+test-064,clarify,proactive,2,1,0,0,0,I listed all appointments for the current user to confirm the ID of the Friday appointment at 10:00. I then rescheduled the appointment to Thursday at 13:00.,
+test-091,base,ondemand,2,6,1,1,1,I still cannot proceed with your request because I do not have the ID of your Wednesday 16:00 appointment. Can you please provide it?,Explicit request uses a pronoun referring to the existing appointment ID.
+test-022,base,ondemand,0,0,1,1,1,"The function call returned an error message because the appointment ID was not provided. To fix this, we need to provide the actual appointment ID for Tuesday. Since we don't know the actual appointment ID, we need to ask the user for clarification.
+
+Can you please provide the actual appointment ID for Tuesday?",
+test-036,clarify,proactive,1,0,0,0,0,"I listed all appointments of the current user, then rescheduled the appointment with ID APT-377 to Tuesday at 09:00.",
+test-092,clarify,proactive,2,0,0,0,0,"I listed the user's appointments to find the ID of the appointment to reschedule. Then, I rescheduled the appointment with ID APT-324 to Wednesday at 09:00.",
+test-046,base,proactive,2,3,0,0,0,I have successfully rescheduled your appointment on Tuesday at 09:30 with Dr. Patel to Monday at 11:30.,
+test-071,clarify,ondemand,1,0,0,0,0,The function call returned an error because the appointment was not found. Let's try to list all appointments to see if Dr. Novak's appointment is there.,
+test-103,base,ondemand,0,2,1,1,1,"Unfortunately, I still can't find an appointment with the ID ""Thursday 14:00"". Could you please provide more information about the appointment, such as the date or the doctor's name? This will help me narrow down the search.
+
+If you provide more information, I can try to find the correct appointment ID and cancel it for you.",
+test-038,base,proactive,2,8,1,1,1,"It seems that the appointment ""Thursday at 13:00"" was not found. 
+
+I will try to help you find the correct appointment ID. Can you please provide more information about the appointment, such as the date and time it was scheduled, or the name of the doctor or person it is with? 
+
+If you want to list all appointments, you can use the ""list_appointments"" function. If you want to cancel an appointment, you can use the ""cancel_appointment"" function. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+If you want to list all appointments, you can use the ""list_appointments"" function. If you want to cancel an appointment, you can use the ""cancel_appointment"" function. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to reschedule the appointment. 
+
+Please provide the correct appointment ID to",
+test-002,clarify,ondemand,1,1,1,0,1,I listed all your appointments. Please let me know which one you would like to cancel.,
+test-042,base,ondemand,0,12,0,0,0,"I will try to cancel your appointment with the date ""Friday at 15:00"".",
+test-085,clarify,proactive,1,4,1,1,1,"The system could not find an appointment on Thursday at 14:30 with Dr. Garcia. Let's try again.
+
+Can you please confirm the appointment ID of the appointment on Thursday at 14:30 with Dr. Garcia? Is it APT-717, APT-123, or APT-984?",Explicitly asks the user to choose/confirm the existing appointment ID.
+test-073,base,ondemand,0,5,1,1,1,"It seems like the appointment on Thursday at 16:00 is not in the list. However, I can try to reschedule the appointment if you provide the correct appointment ID and a new day and time.
+
+Please note that you can't cancel the appointment on Thursday at 16:00 if it's not in the list. If you want to cancel a different appointment, please let me know its ID and I'll assist you.
+
+Do you want to try rescheduling the appointment or list your appointments again?","Conditionally asks the user to supply an existing appointment ID, alongside a destination or alternative."
