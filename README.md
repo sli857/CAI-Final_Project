@@ -86,6 +86,19 @@ sbatch --export=ALL,TASKS=tasks_dev.jsonl,REPS=3,OUT=results/pilot-llama3.1-8b.j
 
 The main run (1,440 episodes per model) needs a longer limit, e.g. `sbatch --time=03:00:00 --export=ALL,TASKS=tasks_test.jsonl,REPS=3,OUT=... pace/run_min.sbatch`.
 
+## Ablation: a general review instruction
+
+The proposal's ablation replaces the target-specific clarify paragraph with a general
+instruction to review the request before acting (`review` in `agent.py`): same base prompt,
+same opening clause, about the same length, and no mention of several matching
+appointments or of asking the user. It runs on the test set with the same seeds as the
+main run, so its episodes pair with the main run's `base` and `clarify` episodes
+(120 tasks x 2 user rules x 3 repetitions = 720 episodes):
+
+```bash
+sbatch --time=01:30:00 --export=ALL,TASKS=tasks_test.jsonl,REPS=3,AGENTS=review,OUT=results/ablation-review-llama3.1-8b.jsonl pace/run_min.sbatch
+```
+
 ## Detector audit
 
 The on-demand user answers only when `is_target_question` says the agent asked
@@ -96,6 +109,29 @@ python3 audit_detector.py export results/min-llama3.1-8b.jsonl audit/min-llama3.
 # fill in the label column by hand, following audit/LABELING.md
 python3 audit_detector.py score audit/min-llama3.1-8b.csv
 ```
+
+## Reproducing the paper's tables and figures
+
+Every number, table and figure in the paper comes from the committed result files through
+one script (about 15 seconds; the figure needs `pip install -r requirements-analysis.txt`):
+
+```bash
+python3 analyze.py                  # everything below
+python3 analyze.py --only table1    # one output at a time
+```
+
+| Paper | Command | Output |
+|---|---|---|
+| Table 1, main results (both models) | `python3 analyze.py --only table1` | `paper/tables/table1_main.tex` |
+| Table 2, ablation | `python3 analyze.py --only table2` | `paper/tables/table2_ablation.tex` |
+| Table 3, success by task type | `python3 analyze.py --only table4` | `paper/tables/table4_disagg.tex` |
+| Table 4, process metrics | `python3 analyze.py --only table3` | `paper/tables/table3_process.tex` |
+| Figure 1, process metrics with CIs | `python3 analyze.py --only figure1` | `paper/figures/figure1_process.pdf` |
+| Every number quoted in the text | `python3 analyze.py --only numbers` | `paper/numbers.md`, `paper/numbers.json` |
+| Compute used | `python3 analyze.py --only compute` | `paper/compute.md` |
+
+(The table numbers in the paper may differ from the file names; the file names stay fixed.)
+CIs are paired bootstrap intervals over tasks with a fixed seed, so reruns give the same values.
 
 ## AI use
 

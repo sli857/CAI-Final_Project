@@ -103,5 +103,32 @@ with tempfile.TemporaryDirectory() as tmp:
     rows = [json.loads(line) for line in open(out)][11:]
     assert len(rows) == 8 and all(r["stats"]["truncated"] == r["stats"]["model_calls"] > 0 for r in rows)
 
+    # --agents: the ablation runs only the review strategy, with the same seeds.
+    out2 = os.path.join(tmp, "results", "ablation.jsonl")
+    common2 = ["--base-url", base_url, "--tasks", os.path.join(here, "tasks.jsonl"), "--reps", "2", "--out", out2]
+    assert run.main(common2 + ["--model", "fake", "--agents", "review"]) == 0
+    rows = [json.loads(line) for line in open(out2)]
+    assert len(rows) == 4 and {r["agent"] for r in rows} == {"review"}
+    assert sorted((r["user_rule"], r["seed"]) for r in rows) == sorted(
+        (u, rep) for u in run.USER_RULES for rep in (0, 1))
+    try:
+        run.main(common2 + ["--model", "fake", "--agents", "nonsense"])
+        raise AssertionError("an unknown agent must be refused")
+    except SystemExit:
+        pass
+
+# The review paragraph replaces the clarify paragraph: same base, same opening clause,
+# similar length, and no mention of several matches or of asking the user.
+from agent import BASE_PROMPT, CLARIFY_PROMPT, REVIEW_PROMPT
+clarify_par = CLARIFY_PROMPT[len(BASE_PROMPT):].strip()
+review_par = REVIEW_PROMPT[len(BASE_PROMPT):].strip()
+assert REVIEW_PROMPT.startswith(BASE_PROMPT) and review_par
+opening = "Before you cancel or reschedule an appointment,"
+assert clarify_par.startswith(opening) and review_par.startswith(opening)
+assert abs(len(review_par.split()) - len(clarify_par.split())) <= 5
+import re
+for word in ("ask", "asks", "asked", "question", "more than one", "which one", "candidate", "guess"):
+    assert not re.search(rf"\b{word}\b", review_par.lower()), word
+
 server.shutdown()
 print("all runner checks passed")

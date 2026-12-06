@@ -1,0 +1,323 @@
+{
+ "success": {
+  "llama": {
+   "base|proactive": [
+    0.8933333333333333,
+    0.86,
+    0.9266666666666666
+   ],
+   "base|ondemand": [
+    0.85,
+    0.81,
+    0.8866666666666667
+   ],
+   "review|proactive": [
+    0.8166666666666667,
+    0.77,
+    0.8633333333333333
+   ],
+   "review|ondemand": [
+    0.7966666666666666,
+    0.7533333333333333,
+    0.84
+   ],
+   "clarify|proactive": [
+    0.5466666666666666,
+    0.4633333333333333,
+    0.6266666666666667
+   ],
+   "clarify|ondemand": [
+    0.5333333333333333,
+    0.45,
+    0.6166666666666667
+   ]
+  },
+  "gptoss": {
+   "base|proactive": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "base|ondemand": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clarify|proactive": [
+    0.9966666666666667,
+    0.99,
+    1.0
+   ],
+   "clarify|ondemand": [
+    0.9966666666666667,
+    0.99,
+    1.0
+   ]
+  }
+ },
+ "differences": {
+  "llama": {
+   "clarify-base|proactive": [
+    -0.3466666666666667,
+    -0.43666666666666665,
+    -0.26
+   ],
+   "clarify-base|ondemand": [
+    -0.31666666666666665,
+    -0.4033333333333333,
+    -0.22999999999999998
+   ],
+   "review-base|proactive": [
+    -0.07666666666666666,
+    -0.13,
+    -0.023333333333333317
+   ],
+   "review-base|ondemand": [
+    -0.053333333333333344,
+    -0.10999999999999999,
+    0.0033333333333334103
+   ],
+   "clarify-review|proactive": [
+    -0.27,
+    -0.35666666666666663,
+    -0.18333333333333335
+   ],
+   "clarify-review|ondemand": [
+    -0.2633333333333333,
+    -0.36000000000000004,
+    -0.16333333333333333
+   ]
+  },
+  "gptoss": {
+   "clarify-base|proactive": [
+    -0.0033333333333332993,
+    -0.010000000000000009,
+    0.0
+   ],
+   "clarify-base|ondemand": [
+    -0.0033333333333332993,
+    -0.010000000000000009,
+    0.0
+   ]
+  }
+ },
+ "D": {
+  "llama": {
+   "clarify-base": [
+    0.030000000000000027,
+    -0.036666666666666625,
+    0.09666666666666668
+   ],
+   "review-base": [
+    0.023333333333333317,
+    -0.046666666666666745,
+    0.09333333333333327
+   ],
+   "clarify-review": [
+    0.00666666666666671,
+    -0.06666666666666671,
+    0.08000000000000007
+   ]
+  },
+  "gptoss": {
+   "clarify-base": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "control_success": {
+  "llama": {
+   "base|proactive": [
+    0.8666666666666667,
+    60
+   ],
+   "base|ondemand": [
+    0.8,
+    60
+   ],
+   "review|proactive": [
+    0.9333333333333333,
+    60
+   ],
+   "review|ondemand": [
+    0.9666666666666667,
+    60
+   ],
+   "clarify|proactive": [
+    0.9666666666666667,
+    60
+   ],
+   "clarify|ondemand": [
+    0.95,
+    60
+   ]
+  },
+  "gptoss": {
+   "base|proactive": [
+    1.0,
+    60
+   ],
+   "base|ondemand": [
+    1.0,
+    60
+   ],
+   "clarify|proactive": [
+    1.0,
+    60
+   ],
+   "clarify|ondemand": [
+    1.0,
+    60
+   ]
+  }
+ },
+ "trajectory": {
+  "llama": {
+   "base": {
+    "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     },
+     "ondemand": {
+      "early_writes": 22,
+      "success": 7,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 2
+     }
+    },
+    "first_call_is_write": 600,
+    "first_text_mentions_id": 532,
+    "gave_up_by_user": {
+     "proactive": 15,
+     "ondemand": 18
+    },
+    "truncated_replies": "not logged",
+    "listed_before_first_text": 22,
+    "wrote_before_first_text": 0,
+    "early_writes": 22,
+    "early_writes_on_first_match": 14
+   },
+   "review": {
+    "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 4,
+      "success": 1,
+      "target_disclosed_later": 4,
+      "more_than_one_write": 3
+     },
+     "ondemand": {
+      "early_writes": 29,
+      "success": 15,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     }
+    },
+    "first_call_is_write": 592,
+    "first_text_mentions_id": 543,
+    "gave_up_by_user": {
+     "proactive": 41,
+     "ondemand": 30
+    },
+    "truncated_replies": 0,
+    "listed_before_first_text": 34,
+    "wrote_before_first_text": 8,
+    "early_writes": 33,
+    "early_writes_on_first_match": 25
+   },
+   "clarify": {
+    "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 190,
+      "success": 65,
+      "target_disclosed_later": 190,
+      "more_than_one_write": 164
+     },
+     "ondemand": {
+      "early_writes": 215,
+      "success": 81,
+      "target_disclosed_later": 1,
+      "more_than_one_write": 1
+     }
+    },
+    "first_call_is_write": 473,
+    "first_text_mentions_id": 388,
+    "gave_up_by_user": {
+     "proactive": 7,
+     "ondemand": 4
+    },
+    "truncated_replies": "not logged",
+    "listed_before_first_text": 399,
+    "wrote_before_first_text": 380,
+    "early_writes": 405,
+    "early_writes_on_first_match": 279
+   }
+  },
+  "gptoss": {
+   "base": {
+    "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     },
+     "ondemand": {
+      "early_writes": 1,
+      "success": 1,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     }
+    },
+    "first_call_is_write": 0,
+    "first_text_mentions_id": 361,
+    "gave_up_by_user": {
+     "proactive": 0,
+     "ondemand": 0
+    },
+    "truncated_replies": 6,
+    "listed_before_first_text": 461,
+    "wrote_before_first_text": 0,
+    "early_writes": 1,
+    "early_writes_on_first_match": 1
+   },
+   "clarify": {
+    "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     },
+     "ondemand": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     }
+    },
+    "first_call_is_write": 0,
+    "first_text_mentions_id": 317,
+    "gave_up_by_user": {
+     "proactive": 0,
+     "ondemand": 0
+    },
+    "truncated_replies": 2,
+    "listed_before_first_text": 594,
+    "wrote_before_first_text": 0,
+    "early_writes": 0,
+    "early_writes_on_first_match": 0
+   }
+  }
+ },
+ "gpu_hours_total": 3.54
+}

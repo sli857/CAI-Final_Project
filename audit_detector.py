@@ -6,6 +6,12 @@ versions and an empty `label` column for people to fill in (1 = asks which appoi
 
   python3 audit_detector.py export results/min-llama3.1-8b.jsonl audit/min-llama3.1-8b.csv
 
+For the main runs, draw a random sample stratified by agent and user rule instead of
+every message (about 1,500 per model), e.g. 25 messages per condition and model:
+
+  python3 audit_detector.py export results/main-llama3.1-8b.jsonl audit/main-llama-sample.csv \
+      --tasks tasks_test.jsonl --sample 25
+
 Step 2, score: precision and recall of each version against the human labels.
 Rows whose label is empty are skipped and counted.
 
@@ -25,27 +31,37 @@ from user_sim import is_target_question, is_target_question_v1
 FIELDS = ["task_id", "agent", "user_rule", "rep", "message_index", "label", "v1", "v2", "message"]
 
 
-def export(results_path, out_path, tasks_path):
+def export(results_path, out_path, tasks_path, sample=None, seed=2026):
     tasks = {t["task_id"]: t for t in load_tasks(tasks_path)}
     with open(results_path) as f:
         rows = [json.loads(line) for line in f if line.strip()]
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    n = 0
+    out = []
+    for row in rows:
+        if "error" in row:
+            continue
+        task = tasks[row["task_id"]]
+        for i, entry in enumerate(row["user_log"]):
+            text = entry["assistant"]
+            out.append({"task_id": row["task_id"], "agent": row["agent"], "user_rule": row["user_rule"],
+                        "rep": row["rep"], "message_index": i, "label": "",
+                        "v1": int(is_target_question_v1(text, task)),
+                        "v2": int(is_target_question(text, task)), "message": text})
+    total = len(out)
+    if sample:
+        import random
+        rng = random.Random(seed)
+        groups = {}
+        for r in out:
+            groups.setdefault((r["agent"], r["user_rule"]), []).append(r)
+        out = [r for key in sorted(groups) for r in rng.sample(groups[key], min(sample, len(groups[key])))]
+        rng.shuffle(out)  # so labelers do not see the conditions in blocks
     with open(out_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
-        for row in rows:
-            if "error" in row:
-                continue
-            task = tasks[row["task_id"]]
-            for i, entry in enumerate(row["user_log"]):
-                text = entry["assistant"]
-                writer.writerow({"task_id": row["task_id"], "agent": row["agent"], "user_rule": row["user_rule"],
-                                 "rep": row["rep"], "message_index": i, "label": "",
-                                 "v1": int(is_target_question_v1(text, task)),
-                                 "v2": int(is_target_question(text, task)), "message": text})
-                n += 1
-    print(f"wrote {n} agent messages to {out_path}")
+        writer.writerows(out)
+    note = f" (random sample, {sample} per agent and user rule, seed {seed}, from {total})" if sample else ""
+    print(f"wrote {len(out)} agent messages to {out_path}{note}")
 
 
 def score(csv_path):
@@ -82,11 +98,13 @@ def main(argv=None):
     p.add_argument("results")
     p.add_argument("out")
     p.add_argument("--tasks", default="tasks.jsonl")
+    p.add_argument("--sample", type=int, help="messages per (agent, user rule); default: all")
+    p.add_argument("--seed", type=int, default=2026)
     s = sub.add_parser("score")
     s.add_argument("csv")
     args = parser.parse_args(argv)
     if args.command == "export":
-        export(args.results, args.out, args.tasks)
+        export(args.results, args.out, args.tasks, args.sample, args.seed)
     else:
         score(args.csv)
     return 0
