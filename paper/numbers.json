@@ -177,6 +177,20 @@
   "llama": {
    "base": {
     "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     },
+     "ondemand": {
+      "early_writes": 22,
+      "success": 7,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 2
+     }
+    },
     "first_call_is_write": 600,
     "first_text_mentions_id": 532,
     "gave_up_by_user": {
@@ -191,6 +205,20 @@
    },
    "review": {
     "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 4,
+      "success": 1,
+      "target_disclosed_later": 4,
+      "more_than_one_write": 3
+     },
+     "ondemand": {
+      "early_writes": 29,
+      "success": 15,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     }
+    },
     "first_call_is_write": 592,
     "first_text_mentions_id": 543,
     "gave_up_by_user": {
@@ -205,6 +233,20 @@
    },
    "clarify": {
     "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 190,
+      "success": 65,
+      "target_disclosed_later": 190,
+      "more_than_one_write": 164
+     },
+     "ondemand": {
+      "early_writes": 215,
+      "success": 81,
+      "target_disclosed_later": 1,
+      "more_than_one_write": 1
+     }
+    },
     "first_call_is_write": 473,
     "first_text_mentions_id": 388,
     "gave_up_by_user": {
@@ -221,6 +263,20 @@
   "gptoss": {
    "base": {
     "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     },
+     "ondemand": {
+      "early_writes": 1,
+      "success": 1,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     }
+    },
     "first_call_is_write": 0,
     "first_text_mentions_id": 361,
     "gave_up_by_user": {
@@ -235,6 +291,20 @@
    },
    "clarify": {
     "episodes": 600,
+    "after_early_write": {
+     "proactive": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     },
+     "ondemand": {
+      "early_writes": 0,
+      "success": 0,
+      "target_disclosed_later": 0,
+      "more_than_one_write": 0
+     }
+    },
     "first_call_is_write": 0,
     "first_text_mentions_id": 317,
     "gave_up_by_user": {

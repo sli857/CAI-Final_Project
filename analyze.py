@@ -282,11 +282,31 @@ def trajectory_stats(model):
                 early += 1
                 early_first += first_write == candidates_of(tasks[r["task_id"]])[0]["id"]
         gave_up = {u: sum(1 for r in rs if r["user_rule"] == u and r["end_reason"] == "user_gave_up") for u in USERS}
+
+        # After a write made before the target was known: does the user policy change what follows?
+        def n_writes(r):
+            n = 0
+            for m in r["messages"]:
+                if m["role"] == "tool":
+                    try:
+                        n += bool(json.loads(m["content"]).get("ok"))
+                    except ValueError:
+                        pass
+            return n
+        after_early = {}
+        for u in USERS:
+            e = [r for r in rs if r["user_rule"] == u and r["target_source_at_first_write"] == "none"]
+            after_early[u] = {
+                "early_writes": len(e),
+                "success": sum(r["success"] for r in e),
+                "target_disclosed_later": sum(1 for r in e if any(
+                    m["role"] == "user" and m["content"].startswith("I mean the appointment") for m in r["messages"][2:])),
+                "more_than_one_write": sum(1 for r in e if n_writes(r) > 1)}
         all_rows = [r for r in rows if r["agent"] == a]
         truncated = sum(r["stats"].get("truncated", 0) for r in all_rows)
         logged = any("truncated" in r["stats"] for r in all_rows) or \
             any(r.get("code_commit", "") and not r["code_commit"].startswith("ef025fc") for r in all_rows)
-        out[a] = {"episodes": len(rs), "first_call_is_write": first_call_write,
+        out[a] = {"episodes": len(rs), "after_early_write": after_early, "first_call_is_write": first_call_write,
                   "first_text_mentions_id": first_text_id, "gave_up_by_user": gave_up,
                   "truncated_replies": truncated if logged else "not logged",
                   "listed_before_first_text": listed_first,
@@ -550,6 +570,11 @@ def numbers_md(stats, ctl, proc, dis, total_gpu, traj=None):
                          f"{t['episodes']}; first text reply mentions an ID in {t['first_text_mentions_id']}/"
                          f"{t['episodes']}; user gave up: {t['gave_up_by_user']}; replies cut at max_tokens (all tasks): "
                          f"{t['truncated_replies']}")
+                for u, x in t["after_early_write"].items():
+                    if x["early_writes"]:
+                        L.append(f"- {MODELS[m][0]} {a}, {u} user, after a write made before the target was known: "
+                                 f"{x['early_writes']} episodes, target disclosed later in {x['target_disclosed_later']}, "
+                                 f"more than one write in {x['more_than_one_write']}, success in {x['success']}")
                 L.append(f"- {MODELS[m][0]} {a}: called list_appointments before its first text reply in "
                          f"{t['listed_before_first_text']}/{t['episodes']}; changed the table before its first text "
                          f"reply in {t['wrote_before_first_text']}/{t['episodes']}; of {t['early_writes']} writes made "
