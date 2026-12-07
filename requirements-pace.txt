@@ -1,0 +1,7 @@
+# Environment on PACE-ICE that served the models (conda env ~/scratch/vllm-env, Python 3.12).
+# Only the model runs need it; local work uses the Python standard library.
+# vllm is the version printed in every job log. torch and transformers are the
+# versions installed with it (torch was the CUDA 13.0 build, 2.13.0+cu130).
+vllm==0.32.0
+torch==2.13.0
+transformers==5.19.0
